@@ -15,3 +15,16 @@ def modular_add(a: int, b: int, modulus: int) -> int:
         sum_reduced -= modulus
         
     return sum_reduced
+
+def modular_subtract(a: int, b: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    a_reduced = a % modulus
+    b_reduced = b % modulus
+    sub_reduced = a_reduced - b_reduced
+
+    if sub_reduced < 0:
+        sub_reduced += modulus
+
+    return sub_reduced

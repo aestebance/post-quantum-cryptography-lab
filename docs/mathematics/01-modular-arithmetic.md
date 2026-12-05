@@ -569,3 +569,234 @@ in constant time.
 Production cryptographic implementations must
 consider timing attacks and other side-channel
 vulnerabilities.
+
+## 11. Modular Subtraction
+
+### 11.1. Definition
+
+Modular subtraction consists of subtracting two integers
+and reducing the result modulo a positive integer $m$.
+
+$$
+a \ominus_m b = (a-b)\bmod m
+$$
+
+Unlike ordinary subtraction, modular subtraction always
+returns a non-negative canonical representative.
+
+For example:
+
+$$
+(3-5)\bmod 7=-2\bmod 7=5
+$$
+
+### 11.2. Operand Reduction Property
+
+The operands can be reduced before performing
+the subtraction without changing the final result.
+
+$$
+(a-b)\bmod m =
+((a\bmod m)-(b\bmod m))\bmod m
+$$
+
+#### Mathematical Proof
+
+By Euclidean division:
+
+$$
+a=q_1m+r_1
+$$
+
+$$
+b=q_2m+r_2
+$$
+
+Subtracting both expressions:
+
+$$
+a-b=q_1m+r_1-q_2m-r_2
+$$
+
+Rearranging the terms:
+
+$$
+a-b=m(q_1-q_2)+(r_1-r_2)
+$$
+
+Since the first term is a multiple of the modulus,
+it does not affect the remainder.
+
+Therefore:
+
+$$
+(a-b)\bmod m=(r_1-r_2)\bmod m
+$$
+
+Substituting the canonical representatives:
+
+$$
+(a-b)\bmod m =
+((a\bmod m)-(b\bmod m))\bmod m
+$$
+
+### 11.3. Worked Example
+
+Calculate:
+
+$$
+(24-39)\bmod 7
+$$
+
+Method 1: subtract first and reduce afterwards.
+
+$$
+-15\bmod 7=6
+$$
+
+Method 2: reduce the operands first.
+
+$$
+24\bmod 7=3
+$$
+
+$$
+39\bmod 7=4
+$$
+
+$$
+(3-4)\bmod 7=-1\bmod 7=6
+$$
+
+Both methods produce the same result.
+
+### 11.4. Conditional Addition
+
+When both operands are already reduced:
+
+$$
+0\leq a,b\leq m-1
+$$
+
+The minimum possible difference is:
+
+$$
+0-(m-1)=-(m-1)
+$$
+
+The maximum possible difference is:
+
+$$
+(m-1)-0=m-1
+$$
+
+Therefore:
+
+$$
+-(m-1)\leq a-b\leq m-1
+$$
+
+Let:
+
+$$
+d=a-b
+$$
+
+If $d\geq 0$, the result is already a canonical
+representative.
+
+If $d<0$, adding the modulus once is sufficient.
+
+For the smallest possible negative difference:
+
+$$
+-(m-1)+m=1
+$$
+
+For the largest possible negative difference:
+
+$$
+-1+m=m-1
+$$
+
+Therefore, for a negative difference:
+
+$$
+1\leq d+m\leq m-1
+$$
+
+Modular subtraction can be implemented as:
+
+$$
+a\ominus_m b=
+\begin{cases}
+d & \text{if } d\geq 0\\
+d+m & \text{if } d<0
+\end{cases}
+$$
+
+For the special case $m=1$, both reduced operands
+are zero and conditional addition is never required.
+
+### 11.5. Python Implementation
+
+```python
+def modular_subtract(a: int, b: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    a_reduced = a % modulus
+    b_reduced = b % modulus
+    sub_reduced = a_reduced - b_reduced
+
+    if sub_reduced < 0:
+        sub_reduced += modulus
+
+    return sub_reduced
+```
+
+Implementation:
+
+`src/cryptography_lab/foundations/modular_arithmetic.py`
+
+Unit tests:
+
+`tests/foundations/test_modular_arithmetic.py`
+
+### 11.6. Comparison with Modular Addition
+
+| Property | Addition | Subtraction |
+|---|---|---|
+| Minimum intermediate result | $0$ | $-(m-1)$ |
+| Maximum intermediate result | $2m-2$ | $m-1$ |
+| Correction condition | $s\geq m$ | $d<0$ |
+| Correction operation | Subtract $m$ | Add $m$ |
+| Maximum corrections | 1 | 1 |
+
+Both algorithms avoid an additional modulo operation
+after operating on reduced operands.
+
+### 11.7. Cryptographic Relevance
+
+Modular subtraction is used in:
+
+- Elliptic curve arithmetic.
+- Finite field arithmetic.
+- Modular polynomial arithmetic.
+- Lattice-based cryptography.
+- ML-KEM and ML-DSA.
+
+Keeping intermediate values within predictable bounds
+is important when implementing cryptographic algorithms
+using fixed-width integers.
+
+### 11.8. Security Considerations
+
+This implementation is intended for educational purposes.
+
+Conditional branches and Python's arbitrary-precision
+integer operations are not guaranteed to execute
+in constant time.
+
+Production cryptographic implementations must consider
+timing attacks and other side-channel vulnerabilities.
