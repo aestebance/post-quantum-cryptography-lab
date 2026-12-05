@@ -2,3 +2,16 @@ def is_congruent(a: int, b: int, modulus: int) -> bool:
     if modulus <= 0:
         raise ValueError("Modulus must be positive")
     return (a - b) % modulus == 0
+
+def modular_add(a: int, b: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+    
+    a_reduced = a % modulus
+    b_reduced = b % modulus
+    sum_reduced = a_reduced + b_reduced
+
+    if sum_reduced >= modulus:
+        sum_reduced -= modulus
+        
+    return sum_reduced

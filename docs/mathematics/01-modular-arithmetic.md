@@ -300,4 +300,272 @@ Implementation location:
 
 `src/cryptography_lab/foundations/modular_arithmetic.py`
 
+## 9. Equivalence Classes
 
+An equivalence class modulo $m$ is the set of all
+integers that are congruent to a given integer $a$.
+
+### 9.1. Formal Definition
+
+$$
+[a]_m = \{a + km \mid k \in \mathbb{Z}\}
+$$
+
+For example, the equivalence class of 2 modulo 5 is:
+
+$$
+[2]_5 = \{\ldots,-8,-3,2,7,12,17,\ldots\}
+$$
+
+Every element in this class has the same remainder
+when divided by 5.
+
+### 9.2. Canonical Representatives
+
+Each equivalence class contains infinitely many
+integers.
+
+For a positive modulus $m$, its canonical
+representative is the unique integer $r$ satisfying:
+
+$$
+0 \leq r < m
+$$
+
+For example:
+
+$$
+[17]_5 = [22]_5 = [-3]_5 = [2]_5
+$$
+
+The canonical representative is 2.
+
+Python's modulo operator returns the canonical
+representative when the modulus is positive.
+
+### 9.3. The Set of Residue Classes
+
+The set of all equivalence classes modulo $m$
+is denoted by:
+
+$$
+\mathbb{Z}/m\mathbb{Z}
+$$
+
+It is also commonly written as $\mathbb{Z}_m$.
+
+Using canonical representatives:
+
+$$
+\mathbb{Z}_m = \{0,1,\ldots,m-1\}
+$$
+
+This set contains exactly $m$ distinct elements
+when identified with its canonical representatives.
+
+### 9.4. Cryptographic Relevance
+
+Modular arithmetic partitions the infinite set
+of integers into a finite number of equivalence
+classes.
+
+These classes provide the foundation for modular
+algebraic structures used in classical and
+post-quantum cryptography.
+
+## 10. Modular Addition
+
+### 10.1. Definition
+
+Modular addition consists of adding two integers
+and reducing the result modulo a positive integer $m$.
+
+$$
+a \oplus_m b = (a+b)\bmod m
+$$
+
+For example:
+
+$$
+(5+4)\bmod 7 = 9\bmod 7 = 2
+$$
+
+The result always belongs to the set of canonical
+representatives:
+
+$$
+\mathbb{Z}_m = \{0,1,\ldots,m-1\}
+$$
+
+### 10.2. Operand Reduction Property
+
+The operands can be reduced before performing
+the addition without changing the final result.
+
+$$
+(a+b)\bmod m =
+((a\bmod m)+(b\bmod m))\bmod m
+$$
+
+#### Mathematical Proof
+
+By Euclidean division:
+
+$$
+a=q_1m+r_1
+$$
+
+$$
+b=q_2m+r_2
+$$
+
+Adding both expressions:
+
+$$
+a+b=m(q_1+q_2)+(r_1+r_2)
+$$
+
+Since the first term is a multiple of the modulus,
+it does not affect the remainder.
+
+Therefore:
+
+$$
+(a+b)\bmod m=(r_1+r_2)\bmod m
+$$
+
+Substituting the canonical representatives:
+
+$$
+(a+b)\bmod m =
+((a\bmod m)+(b\bmod m))\bmod m
+$$
+
+### 10.3. Worked Example
+
+Calculate:
+
+$$
+(38+53)\bmod 7
+$$
+
+Method 1: add first and reduce afterwards.
+
+$$
+91\bmod 7=0
+$$
+
+Method 2: reduce the operands first.
+
+$$
+38\bmod 7=3
+$$
+
+$$
+53\bmod 7=4
+$$
+
+$$
+(3+4)\bmod 7=0
+$$
+
+Both methods produce the same result.
+
+### 10.4. Conditional Subtraction
+
+When both operands are already reduced:
+
+$$
+0\leq a,b\leq m-1
+$$
+
+Their sum satisfies:
+
+$$
+0\leq a+b\leq 2m-2
+$$
+
+Let:
+
+$$
+s=a+b
+$$
+
+If $s<m$, the result is already a canonical
+representative.
+
+Otherwise, subtracting the modulus once is sufficient:
+
+$$
+0\leq s-m\leq m-2
+$$
+
+Therefore, modular addition can be implemented as:
+
+$$
+a\oplus_m b=
+\begin{cases}
+s & \text{if } s<m\\
+s-m & \text{if } s\geq m
+\end{cases}
+$$
+
+For the special case $m=1$, both reduced operands
+are zero and conditional subtraction is never required.
+
+### 10.5. Python Implementation
+
+```python
+def modular_add(a: int, b: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    a_reduced = a % modulus
+    b_reduced = b % modulus
+    sum_reduced = a_reduced + b_reduced
+
+    if sum_reduced >= modulus:
+        sum_reduced -= modulus
+
+    return sum_reduced
+```
+
+Implementation:
+
+`src/cryptography_lab/foundations/modular_arithmetic.py`
+
+Unit tests:
+
+`tests/foundations/test_modular_arithmetic.py`
+
+### 10.6. Cryptographic Relevance
+
+Reducing operands before performing arithmetic
+operations prevents intermediate values from
+growing unnecessarily.
+
+Conditional subtraction is a common technique
+in modular arithmetic implementations, particularly
+when operands are already reduced.
+
+Modular addition is used in:
+
+- Elliptic curve arithmetic.
+- Modular exponentiation algorithms.
+- Finite field arithmetic.
+- Polynomial arithmetic.
+- Lattice-based cryptography.
+- ML-KEM and ML-DSA.
+
+### 10.7. Security Considerations
+
+The implementation is intended for educational
+purposes.
+
+Conditional branches and Python's arbitrary-precision
+integer operations are not guaranteed to execute
+in constant time.
+
+Production cryptographic implementations must
+consider timing attacks and other side-channel
+vulnerabilities.
