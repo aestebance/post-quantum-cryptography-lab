@@ -1,0 +1,28 @@
+import pytest
+
+from cryptography_lab.foundations.modular_arithmetic import is_congruent
+
+
+@pytest.mark.parametrize(
+    "a, b, modulus, expected",
+    [
+        (17, 22, 5, True),
+        (17, 27, 5, True),
+        (17, 22, 7, False),
+        (-3, 7, 5, True),
+        (-3, -8, 5, True),
+        (0, 0, 5, True),
+        (100, 200, 1, True),
+        (0, 5, 5, True),
+        (0, 3, 5, False),
+        (7, 7, 3, True),
+    ],
+)
+def test_is_congruent(a, b, modulus, expected):
+    assert is_congruent(a, b, modulus) is expected
+
+
+@pytest.mark.parametrize("modulus", [0, -1, -5])
+def test_is_congruent_invalid_modulus(modulus):
+    with pytest.raises(ValueError):
+        is_congruent(17, 22, modulus)
