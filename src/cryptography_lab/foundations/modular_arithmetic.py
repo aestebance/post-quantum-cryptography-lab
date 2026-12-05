@@ -28,3 +28,16 @@ def modular_subtract(a: int, b: int, modulus: int) -> int:
         sub_reduced += modulus
 
     return sub_reduced
+
+def modular_multiply(a: int, b: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    a_reduced = a % modulus
+    b_reduced = b % modulus
+    prod_reduced = a_reduced * b_reduced
+
+    quotient = prod_reduced // modulus
+    remainder = prod_reduced - quotient * modulus
+
+    return remainder

@@ -800,3 +800,407 @@ in constant time.
 
 Production cryptographic implementations must consider
 timing attacks and other side-channel vulnerabilities.
+
+## 12. Modular Multiplication
+
+### 12.1. Definition
+
+Modular multiplication consists of multiplying two
+integers and reducing the result modulo a positive
+integer $m$.
+
+$$
+a\otimes_m b=(ab)\bmod m
+$$
+
+For example:
+
+$$
+(3\cdot4)\bmod7=12\bmod7=5
+$$
+
+### 12.2. Operand Reduction Property
+
+The operands can be reduced before multiplication
+without changing the final result.
+
+$$
+(ab)\bmod m=
+((a\bmod m)(b\bmod m))\bmod m
+$$
+
+#### Mathematical Proof
+
+By Euclidean division:
+
+$$
+a=q_1m+r_1
+$$
+
+$$
+b=q_2m+r_2
+$$
+
+Multiplying both expressions:
+
+$$
+ab=(q_1m+r_1)(q_2m+r_2)
+$$
+
+Applying the distributive property:
+
+$$
+ab=q_1q_2m^2+q_1mr_2+q_2mr_1+r_1r_2
+$$
+
+Factoring out the modulus:
+
+$$
+ab=m(q_1q_2m+q_1r_2+q_2r_1)+r_1r_2
+$$
+
+Since the first term is a multiple of the modulus,
+it does not affect the remainder.
+
+Therefore:
+
+$$
+(ab)\bmod m=(r_1r_2)\bmod m
+$$
+
+Substituting the canonical representatives:
+
+$$
+(ab)\bmod m=
+((a\bmod m)(b\bmod m))\bmod m
+$$
+
+### 12.3. Worked Example
+
+Calculate:
+
+$$
+(38\cdot53)\bmod7
+$$
+
+Method 1: multiply first and reduce afterwards.
+
+$$
+2014\bmod7=5
+$$
+
+Method 2: reduce the operands first.
+
+$$
+38\bmod7=3
+$$
+
+$$
+53\bmod7=4
+$$
+
+$$
+(3\cdot4)\bmod7=5
+$$
+
+Both methods produce the same result.
+
+### 12.4. Intermediate Result Bounds
+
+When both operands are already reduced:
+
+$$
+0\leq a,b\leq m-1
+$$
+
+The minimum possible product is:
+
+$$
+0\cdot(m-1)=0
+$$
+
+The maximum possible product is:
+
+$$
+(m-1)^2=m^2-2m+1
+$$
+
+Therefore:
+
+$$
+0\leq ab\leq(m-1)^2
+$$
+
+Unlike modular addition, a single conditional
+subtraction is not generally sufficient.
+
+For example, when $m=7$:
+
+$$
+6\cdot6=36
+$$
+
+$$
+36-7=29
+$$
+
+The result is still outside the canonical interval.
+
+### 12.5. Reduction by Repeated Subtraction
+
+A possible reduction algorithm consists of repeatedly
+subtracting the modulus until the result is smaller
+than the modulus.
+
+```python
+while product >= modulus:
+    product -= modulus
+```
+
+For example:
+
+$$
+36\rightarrow29\rightarrow22\rightarrow15
+\rightarrow8\rightarrow1
+$$
+
+Although mathematically correct, this approach
+is computationally inefficient for large moduli.
+
+### 12.6. Computational Complexity
+
+The maximum number of iterations is:
+
+$$
+T(m)=\left\lfloor\frac{(m-1)^2}{m}\right\rfloor
+$$
+
+Expanding the expression:
+
+$$
+T(m)=\left\lfloor m-2+\frac{1}{m}\right\rfloor
+$$
+
+For $m\geq2$:
+
+$$
+T(m)=m-2
+$$
+
+For $m=1$, no iterations are required.
+
+Assuming constant-cost subtraction and comparison,
+the worst-case time complexity with respect to the
+numerical value of the modulus is:
+
+$$
+T(m)\in\Theta(m)
+$$
+
+However, the number of bits required to represent
+a positive integer is:
+
+$$
+n=\lfloor\log_2m\rfloor+1
+$$
+
+The largest modulus representable with $n$ bits is:
+
+$$
+m=2^n-1
+$$
+
+Substituting this value:
+
+$$
+T(n)=2^n-3
+$$
+
+Therefore, for $n\geq2$, the worst-case complexity
+with respect to the input size in bits is:
+
+$$
+T(n)\in\Theta(2^n)
+$$
+
+The algorithm is linear with respect to the numerical
+value of the modulus but exponential with respect to
+its bit length.
+
+| Modulus bit length | Maximum iterations |
+|---:|---:|
+| 8 | 253 |
+| 16 | 65,533 |
+| 32 | 4,294,967,293 |
+| 64 | Approximately $1.84\cdot10^{19}$ |
+| 128 | Approximately $3.40\cdot10^{38}$ |
+| 256 | Approximately $1.16\cdot10^{77}$ |
+
+#### Exponential Growth
+
+Increasing the modulus size by $k$ bits increases
+the maximum number of iterations approximately
+by a factor of:
+
+$$
+\frac{2^{n+k}}{2^n}=2^k
+$$
+
+| Additional bits | Approximate growth factor |
+|---:|---:|
+| 1 | 2 |
+| 2 | 4 |
+| 8 | 256 |
+| 10 | 1,024 |
+| 16 | 65,536 |
+| 20 | 1,048,576 |
+
+This makes repeated subtraction unsuitable for
+cryptographic arithmetic involving large integers.
+
+The analysis assumes constant-cost arithmetic
+operations. A full bit-complexity analysis must
+also account for the cost of operating on
+arbitrary-precision integers.
+
+### 12.7. Reduction Using Integer Division
+
+By Euclidean division:
+
+$$
+p=qm+r
+$$
+
+Solving for the remainder:
+
+$$
+r=p-qm
+$$
+
+The quotient is:
+
+$$
+q=\left\lfloor\frac{p}{m}\right\rfloor
+$$
+
+Therefore:
+
+$$
+p\bmod m=
+p-m\left\lfloor\frac{p}{m}\right\rfloor
+$$
+
+This avoids repeated subtraction by calculating
+the quotient directly.
+
+#### Worked Example
+
+Calculate:
+
+$$
+(18\cdot25)\bmod11
+$$
+
+Reduce the operands:
+
+$$
+18\bmod11=7
+$$
+
+$$
+25\bmod11=3
+$$
+
+Calculate the product:
+
+$$
+p=7\cdot3=21
+$$
+
+Calculate the quotient:
+
+$$
+q=\left\lfloor\frac{21}{11}\right\rfloor=1
+$$
+
+Calculate the remainder:
+
+$$
+r=21-1\cdot11=10
+$$
+
+Therefore:
+
+$$
+(18\cdot25)\bmod11=10
+$$
+
+### 12.8. Python Implementation
+
+```python
+def modular_multiply(a: int, b: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    a_reduced = a % modulus
+    b_reduced = b % modulus
+    prod_reduced = a_reduced * b_reduced
+
+    quotient = prod_reduced // modulus
+    remainder = prod_reduced - quotient * modulus
+
+    return remainder
+```
+
+Implementation:
+
+`src/cryptography_lab/foundations/modular_arithmetic.py`
+
+Unit tests:
+
+`tests/foundations/test_modular_arithmetic.py`
+
+### 12.9. Comparison of Modular Operations
+
+| Property | Addition | Subtraction | Multiplication |
+|---|---|---|---|
+| Minimum intermediate result | $0$ | $-(m-1)$ | $0$ |
+| Maximum intermediate result | $2m-2$ | $m-1$ | $(m-1)^2$ |
+| Single conditional correction sufficient | Yes | Yes | Not generally |
+| Intermediate growth | Linear | Linear | Quadratic |
+
+### 12.10. Cryptographic Relevance
+
+Modular multiplication is a fundamental operation
+in many cryptographic algorithms, including:
+
+- RSA.
+- Diffie-Hellman key exchange.
+- Elliptic curve cryptography.
+- Modular exponentiation.
+- Finite field arithmetic.
+- Modular polynomial arithmetic.
+- ML-KEM.
+- ML-DSA.
+
+Efficient modular multiplication and reduction
+are essential for cryptographic performance.
+
+### 12.11. Security and Performance Considerations
+
+This implementation is intended for educational
+purposes.
+
+Replacing the modulo operator with integer division,
+multiplication and subtraction is not necessarily
+more efficient than Python's native modulo operation.
+
+Production cryptographic implementations may use
+specialized reduction techniques, such as Montgomery
+reduction or Barrett reduction.
+
+Python's arbitrary-precision integer operations
+are not guaranteed to execute in constant time.
+
+Production implementations must consider timing
+attacks and other side-channel vulnerabilities.

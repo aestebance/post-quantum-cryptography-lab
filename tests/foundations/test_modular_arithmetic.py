@@ -3,6 +3,7 @@ import pytest
 from cryptography_lab.foundations.modular_arithmetic import (
     is_congruent,
     modular_add,
+    modular_multiply,
     modular_subtract,
 )
 
@@ -80,3 +81,32 @@ def test_modular_subtract(a, b, modulus, expected):
 def test_modular_subtract_invalid_modulus(modulus):
     with pytest.raises(ValueError):
         modular_subtract(3, 5, modulus)
+
+@pytest.mark.parametrize(
+    "a, b, modulus, expected",
+    [
+        (38, 53, 7, 5),
+        (18, 25, 11, 10),
+        (6, 6, 7, 1),
+        (2, 3, 7, 6),
+        (-3, 5, 7, 6),
+        (3, -5, 7, 6),
+        (-3, -5, 7, 1),
+        (0, 5, 7, 0),
+        (5, 0, 7, 0),
+        (0, 0, 7, 0),
+        (10, 20, 1, 0),
+        (1, 1, 2, 1),
+        (2, 4, 8, 0),
+        (7, 14, 7, 0),
+        (999, 999, 1000, 1),
+    ],
+)
+def test_modular_multiply(a, b, modulus, expected):
+    assert modular_multiply(a, b, modulus) == expected
+
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_modular_multiply_invalid_modulus(modulus):
+    with pytest.raises(ValueError):
+        modular_multiply(3, 5, modulus)
