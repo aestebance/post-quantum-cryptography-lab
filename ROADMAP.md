@@ -1,11 +1,499 @@
+
 # Learning Roadmap
 
-- [ ] Phase 0 - Official migration roadmaps and standards
-- [ ] Phase 1 - Mathematical foundations
-- [ ] Phase 2 - Classical cryptography
-- [ ] Phase 3 - Applied cryptography and PKI
-- [ ] Phase 4 - Quantum computing fundamentals
-- [ ] Phase 5 - Post-quantum cryptography
-- [ ] Phase 6 - Cryptographic discovery and migration
-- [ ] Phase 7 - Cloud and DevSecOps engineering
-- [ ] Phase 8 - Professional portfolio projects
+## Post-Quantum Cryptography Lab
+
+This document defines the complete learning curriculum,
+from mathematical foundations to enterprise
+post-quantum cryptographic migration.
+
+### Current Progress
+
+- Current phase: Phase 1 — Mathematical Foundations.
+- Current unit: 1.1 — Modular Arithmetic.
+- Current topic: Algebraic Properties of Modular Arithmetic.
+- Collected unit tests: 59.
+
+### Completion Criteria
+
+A learning unit is considered complete when its
+theoretical foundations, exercises, implementations,
+tests, and documentation have been completed,
+where applicable.
+
+---
+
+## Phase 0 - Project Setup
+
+- [x] 0.1. GitHub repository initialization.
+- [x] 0.2. Python development environment.
+- [x] 0.3. Modular project structure.
+- [x] 0.4. Pytest and testing strategy.
+- [x] 0.5. Official reference document collection.
+- [x] 0.6. Document inventory and SHA-256 integrity hashes.
+
+---
+
+## Phase 1 - Mathematical Foundations
+
+### 1.1. Modular Arithmetic
+
+- [x] Euclidean division.
+- [x] Modulo operation.
+- [x] Negative integers.
+- [x] Modular congruence.
+- [x] Equivalence classes.
+- [x] Canonical representatives.
+- [x] Modular addition.
+- [x] Modular subtraction.
+- [x] Modular multiplication.
+- [ ] Algebraic properties.
+
+### Remaining Units
+
+- [ ] 1.2. Modular multiplicative inverse.
+- [ ] 1.3. Greatest common divisor and Euclidean algorithm.
+- [ ] 1.4. Bezout's identity and extended Euclidean algorithm.
+- [ ] 1.5. Prime numbers and Sieve of Eratosthenes.
+- [ ] 1.6. Modular exponentiation and Square-and-Multiply.
+- [ ] 1.7. Primality testing and Miller-Rabin.
+- [ ] 1.8. Integer factorization and Pollard's Rho.
+- [ ] 1.9. Fermat's little theorem and Euler's totient function.
+- [ ] 1.10. Chinese remainder theorem.
+- [ ] 1.11. Abstract algebra: groups, rings, and fields.
+- [ ] 1.12. Linear algebra: vectors and matrices.
+- [ ] 1.13. Polynomials and modular polynomial arithmetic.
+- [ ] 1.14. Probability, distributions, entropy, and randomness.
+- [ ] 1.15. Computational complexity and algorithm analysis.
+
+### Deliverables
+
+- Mathematical foundations Python library.
+- Mathematical proofs and technical documentation.
+- Unit tests and edge-case validation.
+- Computational complexity analysis.
+- Performance benchmarks.
+
+### Resources
+
+- [Mathematical documentation](docs/mathematics/)
+- [Python implementations](src/cryptography_lab/foundations/)
+- [Unit tests](tests/foundations/)
+- [Benchmarks](benchmarks/foundations/)
+
+---
+
+## Phase 2 - Classical Cryptography
+
+- [ ] 2.1. Principles of cryptography.
+- [ ] 2.2. Confidentiality, integrity, authentication, and non-repudiation.
+- [ ] 2.3. Kerckhoffs's principle and security models.
+- [ ] 2.4. Pseudorandom generators and CSPRNGs.
+- [ ] 2.5. Binary operations and XOR.
+- [ ] 2.6. Stream ciphers.
+- [ ] 2.7. Block ciphers.
+- [ ] 2.8. AES and its mathematical foundations.
+- [ ] 2.9. Block cipher modes: ECB, CBC, CTR, and GCM.
+- [ ] 2.10. ChaCha20 and Poly1305.
+- [ ] 2.11. Cryptographic hash functions.
+- [ ] 2.12. SHA-256, SHA-3, and SHAKE.
+- [ ] 2.13. Message authentication codes and HMAC.
+- [ ] 2.14. Key derivation: HKDF, PBKDF2, and Argon2.
+- [ ] 2.15. Public-key cryptography.
+- [ ] 2.16. RSA key generation, encryption, and decryption.
+- [ ] 2.17. RSA-OAEP and RSA-PSS.
+- [ ] 2.18. Discrete logarithm problem.
+- [ ] 2.19. Diffie-Hellman key exchange.
+- [ ] 2.20. Elliptic curve cryptography.
+- [ ] 2.21. Elliptic curve point addition and scalar multiplication.
+- [ ] 2.22. ECDH and X25519.
+- [ ] 2.23. Digital signatures: ECDSA, Schnorr, and EdDSA.
+- [ ] 2.24. Cryptographic attacks and side-channel attacks.
+- [ ] 2.25. Bitcoin cryptography case study.
+
+### Deliverables
+
+- Educational symmetric cryptographic implementations.
+- Educational RSA implementation.
+- Diffie-Hellman implementation.
+- Elliptic curve arithmetic library.
+- Digital signature implementations.
+- Classical cryptographic benchmarks.
+
+### Resources
+
+- [Classical cryptography documentation](docs/classical-cryptography/)
+
+---
+
+## Phase 3 - Applied Cryptography and Protocols
+
+- [ ] 3.1. Cryptographic key lifecycle management.
+- [ ] 3.2. PEM, DER, PKCS, and ASN.1 formats.
+- [ ] 3.3. Public Key Infrastructure (PKI).
+- [ ] 3.4. X.509 certificates.
+- [ ] 3.5. Certificate authorities.
+- [ ] 3.6. Certificate chains and trust models.
+- [ ] 3.7. Certificate revocation: CRL and OCSP.
+- [ ] 3.8. TLS 1.2.
+- [ ] 3.9. TLS 1.3.
+- [ ] 3.10. Mutual TLS.
+- [ ] 3.11. SSH cryptographic mechanisms.
+- [ ] 3.12. IPsec and VPN technologies.
+- [ ] 3.13. JWT, JWS, and JWE.
+- [ ] 3.14. Code signing and artifact signing.
+- [ ] 3.15. HSM, TPM, and KMS.
+- [ ] 3.16. OpenSSL and cryptographic providers.
+- [ ] 3.17. Protocol analysis with Wireshark.
+- [ ] 3.18. Insecure cryptographic configuration detection.
+
+### Deliverables
+
+- Private PKI laboratory.
+- Certificate generation and validation tools.
+- TLS and mutual TLS laboratories.
+- SSH cryptographic analysis.
+- Cryptographic protocol inspection.
+
+### Resources
+
+- [Protocol documentation](docs/protocols/)
+- [PKI laboratory](labs/pki/)
+- [TLS laboratory](labs/tls/)
+- [OpenSSL laboratory](labs/openssl/)
+- [SSH laboratory](labs/ssh/)
+
+---
+
+## Phase 4 - Quantum Computing
+
+- [ ] 4.1. Classical versus quantum computing.
+- [ ] 4.2. Complex numbers.
+- [ ] 4.3. Complex vector spaces.
+- [ ] 4.4. Qubits.
+- [ ] 4.5. Quantum superposition.
+- [ ] 4.6. Quantum measurement and probabilities.
+- [ ] 4.7. Quantum gates.
+- [ ] 4.8. Quantum entanglement.
+- [ ] 4.9. Quantum circuits.
+- [ ] 4.10. Quantum Fourier Transform.
+- [ ] 4.11. Shor's algorithm.
+- [ ] 4.12. Grover's algorithm.
+- [ ] 4.13. Quantum circuit simulation with Python and Qiskit.
+- [ ] 4.14. Quantum error correction.
+- [ ] 4.15. Cryptographically Relevant Quantum Computers (CRQC).
+- [ ] 4.16. Quantum impact on classical cryptography.
+- [ ] 4.17. Harvest Now, Decrypt Later (HNDL).
+
+### Deliverables
+
+- Quantum circuit simulations.
+- Educational Shor and Grover demonstrations.
+- Classical versus quantum complexity analysis.
+- Quantum cryptographic threat assessment.
+
+### Resources
+
+- [Quantum computing documentation](docs/quantum-computing/)
+
+---
+
+## Phase 5 - Post-Quantum Mathematical Foundations
+
+- [ ] 5.1. Mathematical lattices.
+- [ ] 5.2. Lattice bases.
+- [ ] 5.3. Linear independence.
+- [ ] 5.4. Determinants and fundamental volume.
+- [ ] 5.5. Orthogonality and Gram-Schmidt.
+- [ ] 5.6. Shortest Vector Problem (SVP).
+- [ ] 5.7. Closest Vector Problem (CVP).
+- [ ] 5.8. Short Integer Solution (SIS).
+- [ ] 5.9. Lattice basis reduction and LLL algorithm.
+- [ ] 5.10. Learning With Errors (LWE).
+- [ ] 5.11. Error distributions and noise.
+- [ ] 5.12. Ring Learning With Errors (Ring-LWE).
+- [ ] 5.13. Module Learning With Errors (Module-LWE).
+- [ ] 5.14. Module Short Integer Solution (Module-SIS).
+- [ ] 5.15. Polynomial quotient rings.
+- [ ] 5.16. Polynomial multiplication.
+- [ ] 5.17. Number Theoretic Transform (NTT).
+- [ ] 5.18. Compression, encoding, and sampling.
+- [ ] 5.19. Code-based mathematical problems.
+- [ ] 5.20. Hash-based signature foundations.
+
+### Deliverables
+
+- Lattice arithmetic implementations.
+- Educational lattice problem solvers.
+- LWE and Module-LWE demonstrations.
+- Modular polynomial arithmetic library.
+- Number Theoretic Transform implementation.
+- Mathematical complexity analysis.
+
+### Resources
+
+- [Mathematical documentation](docs/mathematics/)
+- [Lattice implementations](src/cryptography_lab/post_quantum/lattices/)
+- [LWE implementations](src/cryptography_lab/post_quantum/learning_with_errors/)
+
+---
+
+## Phase 6 - Post-Quantum Cryptographic Algorithms
+
+- [ ] 6.1. Post-quantum cryptographic families.
+- [ ] 6.2. IND-CPA and IND-CCA security models.
+- [ ] 6.3. Key Encapsulation Mechanisms (KEMs).
+- [ ] 6.4. Fujisaki-Okamoto transformation.
+- [ ] 6.5. CRYSTALS-Kyber.
+- [ ] 6.6. ML-KEM — FIPS 203.
+- [ ] 6.7. ML-KEM key generation.
+- [ ] 6.8. ML-KEM encapsulation and decapsulation.
+- [ ] 6.9. CRYSTALS-Dilithium.
+- [ ] 6.10. ML-DSA — FIPS 204.
+- [ ] 6.11. ML-DSA signature generation and verification.
+- [ ] 6.12. SPHINCS+.
+- [ ] 6.13. SLH-DSA — FIPS 205.
+- [ ] 6.14. Hash-based signatures and Merkle trees.
+- [ ] 6.15. Stateful hash-based signatures: LMS and XMSS.
+- [ ] 6.16. Other post-quantum algorithms and families.
+- [ ] 6.17. Hybrid cryptographic mechanisms.
+- [ ] 6.18. Shared-secret combiners.
+- [ ] 6.19. Test vectors and implementation validation.
+- [ ] 6.20. Classical versus post-quantum benchmarks.
+- [ ] 6.21. Open Quantum Safe and liboqs.
+- [ ] 6.22. Production cryptographic library integration.
+
+### Primary Standards
+
+- NIST FIPS 203 — ML-KEM.
+- NIST FIPS 204 — ML-DSA.
+- NIST FIPS 205 — SLH-DSA.
+- NIST SP 800-227 — Key Encapsulation Mechanisms.
+
+### Deliverables
+
+- Educational ML-KEM implementation.
+- Educational ML-DSA implementation.
+- Educational SLH-DSA implementation.
+- Official test-vector validation.
+- Hybrid cryptographic experiments.
+- Post-quantum performance benchmarks.
+
+### Resources
+
+- [Post-quantum documentation](docs/post-quantum-cryptography/)
+- [Post-quantum implementations](src/cryptography_lab/post_quantum/)
+- [Post-quantum benchmarks](benchmarks/post_quantum/)
+- [Official references](REFERENCES.md)
+
+---
+
+## Phase 7 - Post-Quantum Migration and Crypto-Agility
+
+- [ ] 7.1. CCN post-quantum migration roadmap.
+- [ ] 7.2. NSA CNSA 2.0.
+- [ ] 7.3. NIST post-quantum transition strategy.
+- [ ] 7.4. European Union migration roadmap.
+- [ ] 7.5. Regulatory framework comparison.
+- [ ] 7.6. Quantum Risk Assessment.
+- [ ] 7.7. Asset and data classification.
+- [ ] 7.8. Data confidentiality lifetime.
+- [ ] 7.9. Cryptographic inventory.
+- [ ] 7.10. Cryptographic discovery.
+- [ ] 7.11. Static source code analysis.
+- [ ] 7.12. Binary cryptographic detection.
+- [ ] 7.13. Network cryptographic discovery.
+- [ ] 7.14. Cryptographic Bill of Materials (CBOM).
+- [ ] 7.15. CycloneDX.
+- [ ] 7.16. Crypto-agility principles.
+- [ ] 7.17. Cryptographic provider abstraction.
+- [ ] 7.18. Centralized cryptographic policy management.
+- [ ] 7.19. Third-party vendor assessment.
+- [ ] 7.20. PKI migration.
+- [ ] 7.21. TLS and SSH migration.
+- [ ] 7.22. Legacy system migration.
+- [ ] 7.23. Hybrid coexistence strategies.
+- [ ] 7.24. Interoperability and performance.
+- [ ] 7.25. Migration rollback strategies.
+- [ ] 7.26. Auditing, validation, and compliance.
+- [ ] 7.27. Enterprise post-quantum transition planning.
+
+### Deliverables
+
+- Regulatory framework comparison.
+- Quantum risk assessment methodology.
+- Cryptographic discovery tools.
+- Cryptographic inventory and CBOM generation.
+- Crypto-agile software architecture.
+- Enterprise migration strategy.
+
+### Resources
+
+- [Migration documentation](docs/migration/)
+- [Architecture documentation](docs/architecture/)
+- [Discovery implementations](src/cryptography_lab/discovery/)
+- [Crypto-agility implementations](src/cryptography_lab/crypto_agility/)
+- [Official references](REFERENCES.md)
+
+---
+
+## Phase 8 - Quantum-Ready Cloud and DevSecOps
+
+- [ ] 8.1. Quantum-ready cloud architectures.
+- [ ] 8.2. AWS cryptographic services.
+- [ ] 8.3. Azure cryptographic services.
+- [ ] 8.4. Cloud KMS and HSM assessment.
+- [ ] 8.5. OpenSSL post-quantum support.
+- [ ] 8.6. Hybrid TLS in web servers.
+- [ ] 8.7. Hybrid TLS in proxies and load balancers.
+- [ ] 8.8. Kubernetes cryptographic infrastructure.
+- [ ] 8.9. Kubernetes API Server and etcd.
+- [ ] 8.10. Cert-manager and PKI.
+- [ ] 8.11. Ingress controllers and Gateway API.
+- [ ] 8.12. Service mesh and mutual TLS.
+- [ ] 8.13. Secrets management and Vault.
+- [ ] 8.14. OCI image and artifact signing.
+- [ ] 8.15. Software supply chain security.
+- [ ] 8.16. SBOM and CBOM in CI/CD pipelines.
+- [ ] 8.17. Cryptographic policy as code.
+- [ ] 8.18. Terraform and reproducible deployments.
+- [ ] 8.19. GitOps and progressive migration.
+- [ ] 8.20. Cryptographic observability.
+- [ ] 8.21. Performance and scalability testing.
+- [ ] 8.22. Automated cryptographic auditing.
+
+### Deliverables
+
+- Hybrid TLS infrastructure.
+- Quantum-ready Kubernetes laboratory.
+- Infrastructure as Code deployments.
+- Cryptographic CI/CD security controls.
+- Automated CBOM generation.
+- Cryptographic monitoring and auditing.
+
+### Resources
+
+- [Infrastructure](infrastructure/)
+- [Kubernetes laboratory](labs/kubernetes/)
+- [Cloud laboratory](labs/cloud/)
+- [Migration laboratory](labs/migration/)
+
+---
+
+## Phase 9 - Professional Portfolio Projects
+
+### 9.1. Cryptographic Discovery Scanner
+
+- [ ] Requirements and architecture.
+- [ ] Source code analysis.
+- [ ] Dependency analysis.
+- [ ] Certificate discovery.
+- [ ] Cryptographic configuration detection.
+- [ ] Quantum vulnerability classification.
+- [ ] Reporting and documentation.
+
+[Project directory](projects/cryptographic-discovery/)
+
+### 9.2. CBOM Generator
+
+- [ ] Cryptographic asset data model.
+- [ ] CycloneDX integration.
+- [ ] Cryptographic dependency relationships.
+- [ ] Quantum vulnerability assessment.
+- [ ] CI/CD integration.
+- [ ] Reporting and documentation.
+
+[Project directory](projects/cbom-generator/)
+
+### 9.3. Crypto-Agility Framework
+
+- [ ] Architecture and design patterns.
+- [ ] Cryptographic provider abstraction.
+- [ ] Algorithm selection policies.
+- [ ] Classical provider integration.
+- [ ] Post-quantum provider integration.
+- [ ] Hybrid cryptographic support.
+- [ ] Testing and documentation.
+
+[Project directory](projects/crypto-agility/)
+
+### 9.4. Post-Quantum TLS Laboratory
+
+- [ ] Laboratory architecture.
+- [ ] Classical TLS deployment.
+- [ ] Hybrid TLS deployment.
+- [ ] Protocol analysis.
+- [ ] Interoperability testing.
+- [ ] Performance benchmarking.
+- [ ] Technical documentation.
+
+[Project directory](projects/post-quantum-tls/)
+
+### 9.5. Quantum-Ready Kubernetes
+
+- [ ] Kubernetes architecture.
+- [ ] Cryptographic inventory.
+- [ ] PKI and certificate management.
+- [ ] Hybrid TLS experiments.
+- [ ] Cryptographic policy enforcement.
+- [ ] CI/CD and GitOps integration.
+- [ ] Observability and monitoring.
+- [ ] Technical documentation.
+
+[Project directory](projects/quantum-ready-kubernetes/)
+
+### 9.6. Enterprise PQC Migration
+
+- [ ] Enterprise architecture definition.
+- [ ] Asset and data classification.
+- [ ] Cryptographic discovery.
+- [ ] Cryptographic inventory and CBOM.
+- [ ] Quantum risk assessment.
+- [ ] Regulatory requirements analysis.
+- [ ] Migration prioritization.
+- [ ] Target architecture.
+- [ ] Crypto-agility strategy.
+- [ ] Hybrid deployment strategy.
+- [ ] Migration implementation.
+- [ ] Validation and interoperability testing.
+- [ ] Rollback strategy.
+- [ ] Continuous monitoring.
+- [ ] Final technical report.
+
+[Project directory](projects/enterprise-pqc-migration/)
+
+---
+
+## Estimated Learning Effort
+
+| Phase | Estimated Hours |
+|---|---:|
+| Mathematical Foundations | 90 |
+| Classical Cryptography | 100 |
+| Applied Cryptography and Protocols | 55 |
+| Quantum Computing | 45 |
+| Post-Quantum Mathematical Foundations | 90 |
+| Post-Quantum Cryptographic Algorithms | 100 |
+| Migration and Crypto-Agility | 60 |
+| Cloud and DevSecOps | 65 |
+| Professional Portfolio Projects | 95 |
+| **Total** | **700** |
+
+These estimates are indicative and may be adjusted
+according to previous experience, learning progress,
+and the complexity of practical implementations.
+
+## Roadmap Maintenance
+
+This roadmap is a living document.
+
+It must be updated as learning units are completed,
+standards evolve, and new cryptographic technologies
+become relevant.
+
+Changes to the curriculum should be documented
+through Git version control.
+
+## References
+
+See [REFERENCES.md](REFERENCES.md).
