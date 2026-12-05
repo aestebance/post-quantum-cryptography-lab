@@ -41,3 +41,18 @@ def modular_multiply(a: int, b: int, modulus: int) -> int:
     remainder = prod_reduced - quotient * modulus
 
     return remainder
+
+def verify_closure(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(modulus):
+            if not (0 <= modular_add(a, b, modulus) < modulus):
+                return False
+            if not (0 <= modular_subtract(a, b, modulus) < modulus):
+                return False
+            if not (0 <= modular_multiply(a, b, modulus) < modulus):
+                return False
+
+    return True

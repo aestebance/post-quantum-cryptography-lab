@@ -1204,3 +1204,294 @@ are not guaranteed to execute in constant time.
 
 Production implementations must consider timing
 attacks and other side-channel vulnerabilities.
+
+## 13. Algebraic Properties of Modular Arithmetic
+
+Algebraic properties describe how mathematical
+operations behave within a given set.
+
+These properties are fundamental to the study
+of algebraic structures such as groups, rings,
+and fields.
+
+### 13.1. Closure
+
+#### Definition
+
+A set $S$ is closed under a binary operation
+$\star$ if applying the operation to any two
+elements of the set always produces another
+element belonging to the same set.
+
+$$
+\forall a,b\in S,\quad a\star b\in S
+$$
+
+#### Ordinary Arithmetic
+
+Consider the set:
+
+$$
+S=\{0,1,2,3\}
+$$
+
+Ordinary addition is not closed over this set.
+
+For example:
+
+$$
+2+3=5\notin S
+$$
+
+A single counterexample is sufficient to
+disprove the closure property.
+
+#### Modular Arithmetic
+
+Consider the set of canonical representatives:
+
+$$
+\mathbb{Z}_m=\{0,1,\ldots,m-1\}
+$$
+
+For every positive integer $m$, Euclidean
+division guarantees that:
+
+$$
+0\leq x\bmod m<m
+$$
+
+Therefore, for every pair of elements:
+
+$$
+a,b\in\mathbb{Z}_m
+$$
+
+Modular addition satisfies:
+
+$$
+(a+b)\bmod m\in\mathbb{Z}_m
+$$
+
+Modular subtraction satisfies:
+
+$$
+(a-b)\bmod m\in\mathbb{Z}_m
+$$
+
+Modular multiplication satisfies:
+
+$$
+(ab)\bmod m\in\mathbb{Z}_m
+$$
+
+Consequently, modular addition, subtraction,
+and multiplication satisfy the closure property
+for every positive modulus.
+
+This property holds regardless of whether
+the modulus is prime or composite.
+
+#### Comparison with Ordinary Arithmetic
+
+| Operation | Ordinary arithmetic | Modular arithmetic |
+|---|---|---|
+| Addition | Not closed for $m\geq2$ | Closed |
+| Subtraction | Not closed for $m\geq2$ | Closed |
+| Multiplication | Not closed for $m\geq3$ | Closed |
+
+For $m=1$, all three ordinary operations
+are closed because the set contains only zero.
+
+For $m=2$, ordinary multiplication is also closed.
+
+#### Python Implementation
+
+The following function exhaustively verifies
+the closure property for all possible pairs
+of canonical representatives.
+
+```python
+def verify_closure(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(modulus):
+            if not (0 <= modular_add(a, b, modulus) < modulus):
+                return False
+            if not (0 <= modular_subtract(a, b, modulus) < modulus):
+                return False
+            if not (0 <= modular_multiply(a, b, modulus) < modulus):
+                return False
+
+    return True
+```
+
+The function uses an early return whenever
+a closure violation is detected.
+
+Exhaustive verification for a particular modulus
+does not replace the general mathematical proof.
+
+#### Temporal Complexity
+
+The outer loop performs $m$ iterations.
+
+The inner loop performs $m$ iterations for
+each iteration of the outer loop.
+
+Each pair requires three modular operations
+when all closure checks succeed.
+
+Therefore, the total number of modular
+operation calls is:
+
+$$
+T(m)=3m^2
+$$
+
+Assuming constant-cost arithmetic operations,
+the worst-case time complexity is:
+
+$$
+T(m)\in\Theta(m^2)
+$$
+
+The algorithm exhibits quadratic growth with
+respect to the numerical value of the modulus.
+
+#### Complexity with Respect to Input Bit Length
+
+Let $n$ represent the bit length of the modulus.
+
+$$
+n=\lfloor\log_2m\rfloor+1
+$$
+
+The largest modulus representable with $n$ bits is:
+
+$$
+m=2^n-1
+$$
+
+Substituting into the operation count:
+
+$$
+T(n)=3(2^n-1)^2
+$$
+
+Expanding the expression:
+
+$$
+T(n)=3(2^{2n}-2^{n+1}+1)
+$$
+
+The dominant term is:
+
+$$
+2^{2n}=4^n
+$$
+
+Therefore, under the constant-cost arithmetic
+model:
+
+$$
+T(n)\in\Theta(4^n)
+$$
+
+The algorithm exhibits exponential growth
+with respect to the input bit length.
+
+#### Exponential Growth Factor
+
+Increasing the modulus bit length by $k$ bits
+increases the dominant operation count by:
+
+$$
+\frac{4^{n+k}}{4^n}=4^k
+$$
+
+| Additional bits | Approximate growth factor |
+|---:|---:|
+| 1 | 4 |
+| 2 | 16 |
+| 4 | 256 |
+| 8 | 65,536 |
+| 10 | 1,048,576 |
+| 16 | 4,294,967,296 |
+
+#### Auxiliary Space Complexity
+
+Python's range objects do not materialize
+all their elements in memory.
+
+The algorithm maintains only a constant
+number of integer variables, iterators,
+and temporary arithmetic results.
+
+It does not store previously verified pairs.
+
+Under the constant-size integer model:
+
+$$
+S(m)\in\Theta(1)
+$$
+
+If all pairs were explicitly stored in a list,
+the auxiliary space complexity would instead be:
+
+$$
+S(m)\in\Theta(m^2)
+$$
+
+Python integers use arbitrary-precision arithmetic.
+
+When measuring memory in bits, the auxiliary
+space required by the implementation grows
+linearly with the modulus bit length:
+
+$$
+S(n)\in\Theta(n)
+$$
+
+#### Complexity Summary
+
+| Metric | Complexity |
+|---|---|
+| Time relative to modulus value | $\Theta(m^2)$ |
+| Time relative to input bit length | $\Theta(4^n)$ |
+| Auxiliary space with constant-size integers | $\Theta(1)$ |
+| Auxiliary space measured in bits | $\Theta(n)$ |
+
+The time complexity assumes constant-cost
+arithmetic operations. A complete bit-complexity
+analysis must also account for the computational
+cost of arbitrary-precision arithmetic.
+
+#### Cryptographic Relevance
+
+Closure guarantees that repeated modular
+operations produce results within the
+same mathematical domain.
+
+This property is fundamental to:
+
+- Finite field arithmetic.
+- Modular exponentiation.
+- Elliptic curve arithmetic.
+- Polynomial quotient rings.
+- Lattice-based cryptography.
+- ML-KEM and ML-DSA.
+
+#### Limitations
+
+Exhaustive closure verification is intended
+for educational purposes and small moduli.
+
+Its exponential growth with respect to the
+input bit length makes it impractical for
+large cryptographic moduli.
+
+Mathematical proofs establish closure without
+requiring exhaustive enumeration.
