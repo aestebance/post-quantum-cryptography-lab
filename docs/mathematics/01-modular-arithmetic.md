@@ -1495,3 +1495,374 @@ large cryptographic moduli.
 
 Mathematical proofs establish closure without
 requiring exhaustive enumeration.
+### 13.2. Commutativity
+
+#### 13.2.1. Definition
+
+A binary operation $\star$ on a set $S$ is commutative if:
+
+$$
+\forall a,b \in S,\quad a \star b = b \star a
+$$
+
+The order of the operands does not affect the result.
+
+#### 13.2.2. Modular Addition
+
+Modular addition is commutative for every positive modulus:
+
+$$
+(a+b)\bmod m=(b+a)\bmod m
+$$
+
+**Proof:**
+
+Since ordinary integer addition is commutative:
+
+$$
+a+b=b+a
+$$
+
+Applying the modulo operation to both sides preserves equality.
+
+#### 13.2.3. Modular Multiplication
+
+Modular multiplication is commutative for every positive modulus:
+
+$$
+(ab)\bmod m=(ba)\bmod m
+$$
+
+**Proof:**
+
+Since ordinary integer multiplication is commutative:
+
+$$
+ab=ba
+$$
+
+Applying the modulo operation to both sides preserves equality.
+
+#### 13.2.4. Modular Subtraction
+
+Modular subtraction is not generally commutative.
+
+For example, with $m=7$:
+
+$$
+(2-5)\bmod 7=4
+$$
+
+$$
+(5-2)\bmod 7=3
+$$
+
+However, modular subtraction is commutative for certain moduli.
+
+Starting from the commutativity condition:
+
+$$
+a-b\equiv b-a\pmod m
+$$
+
+Rearranging:
+
+$$
+2(a-b)\equiv 0\pmod m
+$$
+
+For $m\geq 2$, choosing $a=1$ and $b=0$ gives:
+
+$$
+2\equiv 0\pmod m
+$$
+
+Therefore, $m$ must divide 2.
+
+The only positive divisors of 2 are 1 and 2.
+
+For $m=1$, the set contains only the canonical representative 0,
+so commutativity holds trivially.
+
+For $m=2$, the expression $2(a-b)$ is always divisible by 2.
+
+Consequently, modular subtraction is commutative over the entire
+set if and only if:
+
+$$
+m\in\{1,2\}
+$$
+
+#### 13.2.5. Summary of Commutative Operations
+
+| Operation | Commutative |
+|---|---|
+| Modular addition | For every positive modulus |
+| Modular multiplication | For every positive modulus |
+| Modular subtraction | Only for modulus 1 and 2 |
+
+#### 13.2.6. Exhaustive Verification
+
+Commutativity can be verified computationally by comparing
+the results of an operation with its operands reversed.
+
+The original implementation examined every ordered pair:
+
+$$
+(a,b)\in\mathbb{Z}_m\times\mathbb{Z}_m
+$$
+
+For each pair, four modular function calls were performed:
+
+- Modular addition with operands $(a,b)$.
+- Modular addition with operands $(b,a)$.
+- Modular multiplication with operands $(a,b)$.
+- Modular multiplication with operands $(b,a)$.
+
+The total number of pairs was:
+
+$$
+P(m)=m^2
+$$
+
+The exact number of modular function calls, assuming all
+comparisons succeed, was:
+
+$$
+T(m)=4m^2
+$$
+
+#### 13.2.7. Optimization Through Symmetry
+
+The original algorithm performed redundant comparisons.
+
+Checking the pair $(a,b)$ already establishes the same
+equality as checking $(b,a)$.
+
+Additionally, diagonal pairs where $a=b$ do not need
+to be checked because deterministic operations produce
+identical results for identical inputs.
+
+Therefore, only pairs satisfying the following condition
+need to be examined:
+
+$$
+0\leq a<b<m
+$$
+
+The optimized implementation is:
+
+```python
+def verify_commutativity(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(a + 1, modulus):
+            if modular_add(a, b, modulus) != modular_add(b, a, modulus):
+                return False
+            if modular_multiply(a, b, modulus) != modular_multiply(b, a, modulus):
+                return False
+
+    return True
+```
+
+#### 13.2.8. Number of Iterations
+
+The optimized algorithm examines:
+
+$$
+P(m)=(m-1)+(m-2)+\cdots+1
+$$
+
+Using the arithmetic series formula:
+
+$$
+P(m)=\frac{m(m-1)}{2}
+$$
+
+This is equivalent to choosing two distinct elements
+from a set of $m$ elements without considering their order:
+
+$$
+\binom{m}{2}=\frac{m(m-1)}{2}
+$$
+
+Since each pair requires four modular function calls:
+
+$$
+T(m)=4\frac{m(m-1)}{2}
+$$
+
+Simplifying:
+
+$$
+T(m)=2m^2-2m
+$$
+
+The relative reduction in modular function calls is:
+
+$$
+R(m)=1-\frac{2m^2-2m}{4m^2}
+$$
+
+$$
+R(m)=\frac{1}{2}+\frac{1}{2m}
+$$
+
+As the modulus increases, the reduction approaches 50%:
+
+$$
+\lim_{m\to\infty}R(m)=\frac{1}{2}
+$$
+
+#### 13.2.9. Time Complexity
+
+Under the unit-cost arithmetic model, the original
+implementation has time complexity:
+
+$$
+\Theta(m^2)
+$$
+
+The optimized implementation has time complexity:
+
+$$
+\Theta(2m^2-2m)=\Theta(m^2)
+$$
+
+Although the optimization reduces the number of operations,
+it does not change the asymptotic growth rate.
+
+This illustrates the distinction between performance
+optimization and asymptotic complexity improvement.
+
+#### 13.2.10. Complexity with Respect to Input Bit Length
+
+Let $n$ be the number of bits required to represent
+the positive modulus $m$.
+
+Then:
+
+$$
+2^{n-1}\leq m\leq 2^n-1
+$$
+
+For the largest modulus representable with $n$ bits,
+the original number of modular function calls is:
+
+$$
+T(n)=4(2^n-1)^2
+$$
+
+Expanding:
+
+$$
+T(n)=4\cdot2^{2n}-8\cdot2^n+4
+$$
+
+The dominant term is proportional to:
+
+$$
+2^{2n}=4^n
+$$
+
+Therefore, under the unit-cost arithmetic model:
+
+$$
+\Theta(4^n)
+$$
+
+The optimized implementation retains the same
+asymptotic complexity.
+
+Both algorithms are exponential with respect to the
+binary representation length of the modulus.
+
+#### 13.2.11. Auxiliary Space Complexity
+
+Neither implementation stores all operand pairs or
+intermediate results.
+
+Python's `range()` provides a memory-efficient
+representation of integer sequences.
+
+Under the assumption that integers occupy a constant
+amount of memory, the auxiliary space complexity is:
+
+$$
+\Theta(1)
+$$
+
+However, Python integers have arbitrary precision.
+
+When memory is measured in bits, the integer values
+maintained by the algorithm require space proportional
+to the bit length of the modulus.
+
+The unit-cost model also abstracts away the actual
+computational cost of arbitrary-precision arithmetic.
+
+#### 13.2.12. Complexity Comparison
+
+| Metric | Original | Optimized |
+|---|---|---|
+| Operand pairs | $m^2$ | $\frac{m(m-1)}{2}$ |
+| Modular function calls | $4m^2$ | $2m^2-2m$ |
+| Time complexity | $\Theta(m^2)$ | $\Theta(m^2)$ |
+| Complexity in input bits | $\Theta(4^n)$ | $\Theta(4^n)$ |
+| Auxiliary space | $\Theta(1)$ | $\Theta(1)$ |
+
+The asymptotic bounds in this table assume unit-cost
+arithmetic and successful verification of all pairs.
+
+#### 13.2.13. Cryptographic Relevance
+
+Commutativity is a fundamental algebraic property used
+in the mathematical structures underlying cryptography.
+
+Relevant applications include:
+
+- Modular arithmetic in RSA.
+- Finite field arithmetic.
+- Elliptic curve arithmetic.
+- Polynomial arithmetic over finite fields.
+- Algebraic structures used in lattice-based cryptography.
+
+Understanding commutativity also helps identify redundant
+computations and simplify mathematical expressions.
+
+#### 13.2.14. Limitations and Security Considerations
+
+Exhaustive verification for a particular modulus does
+not constitute a general mathematical proof.
+
+The exponential complexity with respect to input bit
+length makes exhaustive verification impractical for
+cryptographic-sized moduli.
+
+The implementation verifies modular addition and
+multiplication only. Modular subtraction is deliberately
+excluded because it is not generally commutative.
+
+The implementation is intended for educational purposes
+and is not designed to provide constant-time execution.
+
+#### 13.2.15. Unit Testing
+
+The implementation is tested using:
+
+- Prime moduli.
+- Composite moduli.
+- Modulus 1.
+- Modulus 2.
+- Invalid moduli.
+
+The optimized implementation preserves the behavior
+of the original implementation for the tested inputs.
+
+At this stage, the modular arithmetic test suite
+contains 81 passing tests.
+
+The current tests do not exercise the early-return
+branches associated with failed commutativity checks.

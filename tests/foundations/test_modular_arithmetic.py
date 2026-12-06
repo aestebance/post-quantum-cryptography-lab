@@ -6,6 +6,7 @@ from cryptography_lab.foundations.modular_arithmetic import (
     modular_multiply,
     modular_subtract,
     verify_closure,
+    verify_commutativity,
 )
 
 
@@ -124,3 +125,13 @@ def test_verify_closure(modulus):
 def test_verify_closure_invalid_modulus(modulus):
     with pytest.raises(ValueError):
         verify_closure(modulus)
+
+@pytest.mark.parametrize("modulus", [1, 2, 3, 7, 8, 11, 12, 100])
+def test_verify_commutativity(modulus):
+    assert verify_commutativity(modulus) is True
+
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_verify_commutativity_invalid_modulus(modulus):
+    with pytest.raises(ValueError):
+        verify_commutativity(modulus)

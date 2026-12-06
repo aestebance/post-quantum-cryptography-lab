@@ -56,3 +56,16 @@ def verify_closure(modulus: int) -> bool:
                 return False
 
     return True
+
+def verify_commutativity(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(a + 1, modulus):
+            if modular_add(a, b, modulus) != modular_add(b, a, modulus):
+                return False
+            if modular_multiply(a, b, modulus) != modular_multiply(b, a, modulus):
+                return False
+
+    return True
