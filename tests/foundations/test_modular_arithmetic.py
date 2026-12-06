@@ -7,6 +7,7 @@ from cryptography_lab.foundations.modular_arithmetic import (
     modular_subtract,
     verify_closure,
     verify_commutativity,
+    verify_associativity,
 )
 
 
@@ -135,3 +136,13 @@ def test_verify_commutativity(modulus):
 def test_verify_commutativity_invalid_modulus(modulus):
     with pytest.raises(ValueError):
         verify_commutativity(modulus)
+
+@pytest.mark.parametrize("modulus", [1, 2, 3, 7, 8, 11, 12, 20])
+def test_verify_associativity(modulus):
+    assert verify_associativity(modulus) is True
+
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_verify_associativity_invalid_modulus(modulus):
+    with pytest.raises(ValueError):
+        verify_associativity(modulus)

@@ -1866,3 +1866,547 @@ contains 81 passing tests.
 
 The current tests do not exercise the early-return
 branches associated with failed commutativity checks.
+### 13.3. Associativity
+
+#### 13.3.1. Definition
+
+A binary operation $\star$ on a set $S$ is associative if:
+
+$$
+\forall a,b,c\in S,\quad
+(a\star b)\star c=a\star(b\star c)
+$$
+
+Associativity establishes that the grouping of operands
+does not affect the result.
+
+Unlike commutativity, associativity requires three operands.
+
+- Commutativity changes the order of operands.
+- Associativity changes the grouping of operands.
+
+#### 13.3.2. Modular Addition
+
+Modular addition is associative for every positive modulus.
+
+Using the operand reduction property:
+
+$$
+((a+b)\bmod m+c)\bmod m=(a+b+c)\bmod m
+$$
+
+Similarly:
+
+$$
+(a+(b+c)\bmod m)\bmod m=(a+b+c)\bmod m
+$$
+
+Since both expressions produce the same result, modular
+addition is associative.
+
+**Worked example:**
+
+Let $a=5$, $b=6$, $c=4$, and $m=7$.
+
+$$
+((5+6)\bmod7+4)\bmod7=1
+$$
+
+$$
+(5+(6+4)\bmod7)\bmod7=1
+$$
+
+#### 13.3.3. Modular Multiplication
+
+Modular multiplication is associative for every
+positive modulus.
+
+Using the operand reduction property:
+
+$$
+(((ab)\bmod m)c)\bmod m=(abc)\bmod m
+$$
+
+Similarly:
+
+$$
+(a((bc)\bmod m))\bmod m=(abc)\bmod m
+$$
+
+Both expressions produce the same result.
+
+**Worked example:**
+
+$$
+(((5\cdot6)\bmod7)\cdot4)\bmod7=1
+$$
+
+$$
+(5\cdot((6\cdot4)\bmod7))\bmod7=1
+$$
+
+#### 13.3.4. Modular Subtraction
+
+Modular subtraction is not generally associative.
+
+Consider the following counterexample:
+
+$$
+((5-6)\bmod7-4)\bmod7=2
+$$
+
+$$
+(5-(6-4)\bmod7)\bmod7=3
+$$
+
+Since the results differ, modular subtraction is not
+associative for modulus 7.
+
+To determine the moduli for which subtraction is
+associative, consider:
+
+$$
+(a-b)-c\equiv a-(b-c)\pmod m
+$$
+
+Expanding both sides:
+
+$$
+a-b-c\equiv a-b+c\pmod m
+$$
+
+Simplifying:
+
+$$
+-c\equiv c\pmod m
+$$
+
+Therefore:
+
+$$
+2c\equiv0\pmod m
+$$
+
+For $m\geq2$, choosing $c=1$ implies:
+
+$$
+2\equiv0\pmod m
+$$
+
+Consequently, the modulus must divide 2.
+
+For modulus 1, associativity holds trivially because
+the only canonical representative is zero.
+
+For modulus 2, the expression $2c$ is always
+divisible by 2.
+
+Therefore, modular subtraction is associative if
+and only if:
+
+$$
+m\in\{1,2\}
+$$
+
+#### 13.3.5. Summary of Algebraic Properties
+
+| Operation | Closure | Commutativity | Associativity |
+|---|---|---|---|
+| Modular addition | Yes | Yes | Yes |
+| Modular subtraction | Yes | Only $m=1,2$ | Only $m=1,2$ |
+| Modular multiplication | Yes | Yes | Yes |
+
+#### 13.3.6. Exhaustive Verification
+
+The original algorithm examines every ordered triple
+of canonical representatives:
+
+$$
+(a,b,c)\in\mathbb{Z}_m^3
+$$
+
+The number of triples is:
+
+$$
+P(m)=m^3
+$$
+
+Each triple requires:
+
+- Four modular addition calls.
+- Four modular multiplication calls.
+
+Assuming all comparisons succeed, the exact number
+of modular function calls is:
+
+$$
+T(m)=8m^3
+$$
+
+Under the unit-cost arithmetic model, the time
+complexity is:
+
+$$
+\Theta(m^3)
+$$
+
+#### 13.3.7. Optimization Through Commutativity
+
+The exhaustive algorithm contains redundant comparisons.
+
+For a commutative binary operation, consider:
+
+$$
+(a\star b)\star c=a\star(b\star c)
+$$
+
+Reversing the outer operands produces:
+
+$$
+(c\star b)\star a=c\star(b\star a)
+$$
+
+Applying commutativity:
+
+$$
+a\star(b\star c)=(a\star b)\star c
+$$
+
+This is equivalent to the original equality.
+
+Therefore, checking $(a,b,c)$ is equivalent to
+checking $(c,b,a)$.
+
+Furthermore, when $a=c$:
+
+$$
+(a\star b)\star a=a\star(b\star a)
+$$
+
+This equality follows directly from commutativity.
+
+Consequently, only triples satisfying the following
+condition need to be examined:
+
+$$
+0\leq a<c<m
+$$
+
+The middle operand $b$ must still be allowed to take
+every canonical value.
+
+This optimization relies exclusively on commutativity
+and does not assume associativity.
+
+Restricting the operands to $a<b<c$ would not be
+sufficient, because it would exclude additional
+groupings and repeated operands.
+
+#### 13.3.8. Optimized Python Implementation
+
+```python
+def verify_associativity(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(modulus):
+            for c in range(a + 1, modulus):
+                if modular_add(
+                    modular_add(a, b, modulus), c, modulus
+                ) != modular_add(
+                    a, modular_add(b, c, modulus), modulus
+                ):
+                    return False
+
+                if modular_multiply(
+                    modular_multiply(a, b, modulus), c, modulus
+                ) != modular_multiply(
+                    a, modular_multiply(b, c, modulus), modulus
+                ):
+                    return False
+
+    return True
+```
+
+#### 13.3.9. Number of Iterations
+
+The number of distinct pairs satisfying $a<c$ is:
+
+$$
+\binom{m}{2}=\frac{m(m-1)}{2}
+$$
+
+For each pair, the middle operand $b$ can take
+$m$ different values.
+
+Therefore, the number of triples is:
+
+$$
+P(m)=m\frac{m(m-1)}{2}
+$$
+
+Simplifying:
+
+$$
+P(m)=\frac{m^3-m^2}{2}
+$$
+
+Each triple requires eight modular function calls.
+
+Consequently:
+
+$$
+T(m)=8\frac{m^3-m^2}{2}
+$$
+
+$$
+T(m)=4m^3-4m^2
+$$
+
+The relative reduction in modular function calls is:
+
+$$
+R(m)=1-\frac{4m^3-4m^2}{8m^3}
+$$
+
+$$
+R(m)=\frac{1}{2}+\frac{1}{2m}
+$$
+
+As the modulus increases, the reduction approaches 50%:
+
+$$
+\lim_{m\to\infty}R(m)=\frac{1}{2}
+$$
+
+#### 13.3.10. Time Complexity
+
+The original algorithm performs:
+
+$$
+T_{\text{original}}(m)=8m^3
+$$
+
+The optimized algorithm performs:
+
+$$
+T_{\text{optimized}}(m)=4m^3-4m^2
+$$
+
+Removing constant factors and lower-order terms:
+
+$$
+\Theta(4m^3-4m^2)=\Theta(m^3)
+$$
+
+The optimization reduces the number of operations
+without changing the asymptotic time complexity.
+
+#### 13.3.11. Complexity with Respect to Input Bit Length
+
+Let $n$ represent the number of bits required to
+encode the positive modulus $m$.
+
+Then:
+
+$$
+2^{n-1}\leq m\leq2^n-1
+$$
+
+For the largest modulus representable with $n$ bits,
+the original number of modular function calls is:
+
+$$
+T(n)=8(2^n-1)^3
+$$
+
+The dominant term is proportional to:
+
+$$
+(2^n)^3=2^{3n}=8^n
+$$
+
+Therefore, under the unit-cost arithmetic model:
+
+$$
+\Theta(8^n)
+$$
+
+The optimized algorithm retains the same
+asymptotic complexity.
+
+Both implementations are exponential with respect
+to the binary representation length of the modulus.
+
+#### 13.3.12. Generalization of Polynomial Complexity
+
+For a fixed positive exponent $k$, an algorithm
+with complexity:
+
+$$
+\Theta(m^k)
+$$
+
+Has complexity with respect to the input bit length:
+
+$$
+\Theta((2^n)^k)
+$$
+
+Equivalently:
+
+$$
+\Theta((2^k)^n)
+$$
+
+| Numeric complexity | Bit-length complexity |
+|---|---|
+| $\Theta(m)$ | $\Theta(2^n)$ |
+| $\Theta(m^2)$ | $\Theta(4^n)$ |
+| $\Theta(m^3)$ | $\Theta(8^n)$ |
+| $\Theta(m^4)$ | $\Theta(16^n)$ |
+| $\Theta(m^5)$ | $\Theta(32^n)$ |
+
+These bounds assume unit-cost arithmetic.
+
+#### 13.3.13. Exponential Growth Factor
+
+For an exponential growth function:
+
+$$
+f(n)=b^n
+$$
+
+Increasing the input length by $\Delta n$ bits
+multiplies the growth function by:
+
+$$
+\frac{b^{n+\Delta n}}{b^n}=b^{\Delta n}
+$$
+
+For the associativity verification algorithm,
+the exponential base is 8.
+
+| Additional bits | Growth factor |
+|---|---|
+| 1 | 8 |
+| 2 | 64 |
+| 3 | 512 |
+| 4 | 4096 |
+| 5 | 32768 |
+
+For example, increasing the modulus length from
+128 to 132 bits multiplies the dominant growth
+function by:
+
+$$
+8^{132-128}=8^4=4096
+$$
+
+This describes the growth of the dominant term,
+not an exact measurement of execution time.
+
+#### 13.3.14. Auxiliary Space Complexity
+
+Despite using three nested loops, the algorithm
+does not store all operand triples.
+
+It maintains a constant number of variables,
+iterators, and intermediate results.
+
+Under the assumption that integers occupy a
+constant amount of memory:
+
+$$
+\Theta(1)
+$$
+
+However, Python integers have arbitrary precision.
+
+When memory is measured in bits, the integer values
+maintained by the algorithm require space proportional
+to the bit length of the modulus.
+
+The unit-cost model also abstracts away the actual
+cost of arbitrary-precision arithmetic.
+
+#### 13.3.15. Complexity Comparison
+
+| Metric | Original | Optimized |
+|---|---|---|
+| Operand triples | $m^3$ | $\frac{m^3-m^2}{2}$ |
+| Modular function calls | $8m^3$ | $4m^3-4m^2$ |
+| Time complexity | $\Theta(m^3)$ | $\Theta(m^3)$ |
+| Complexity in input bits | $\Theta(8^n)$ | $\Theta(8^n)$ |
+| Auxiliary space | $\Theta(1)$ | $\Theta(1)$ |
+
+These bounds assume unit-cost arithmetic and
+successful verification of all required triples.
+
+#### 13.3.16. Cryptographic Relevance
+
+Associativity is fundamental to the algebraic
+structures underlying cryptographic algorithms.
+
+Relevant applications include:
+
+- Modular exponentiation.
+- Repeated modular multiplication.
+- Finite field arithmetic.
+- Group operations.
+- Elliptic curve arithmetic.
+- Matrix multiplication.
+- Polynomial arithmetic.
+- Lattice-based cryptography.
+
+Associativity allows operations to be regrouped
+without changing their mathematical result.
+
+This property enables important algorithmic
+optimizations, including exponentiation by squaring,
+which will be studied in a subsequent unit.
+
+#### 13.3.17. Limitations and Security Considerations
+
+Exhaustive verification for a particular modulus
+does not constitute a general mathematical proof.
+
+The optimized implementation assumes that the
+operations being verified are commutative.
+
+If this assumption does not hold, the optimization
+may fail to detect associativity violations.
+
+The implementation verifies modular addition and
+multiplication only.
+
+Modular subtraction is deliberately excluded
+because it is not generally associative.
+
+The exponential complexity with respect to input
+bit length makes exhaustive verification impractical
+for cryptographic-sized moduli.
+
+The implementation is intended for educational
+purposes and is not designed for constant-time
+execution.
+
+#### 13.3.18. Unit Testing
+
+The implementation is tested using:
+
+- Prime moduli.
+- Composite moduli.
+- Modulus 1.
+- Modulus 2.
+- Invalid moduli.
+
+The optimized implementation preserves the behavior
+of the original implementation for the tested inputs.
+
+At this stage, the modular arithmetic test suite
+contains 92 passing tests.
+
+The current tests do not exercise the early-return
+branches associated with failed associativity checks.

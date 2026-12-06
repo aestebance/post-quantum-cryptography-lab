@@ -69,3 +69,17 @@ def verify_commutativity(modulus: int) -> bool:
                 return False
 
     return True
+
+def verify_associativity(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(modulus):
+            for c in range(a + 1, modulus):
+                if modular_add(modular_add(a, b, modulus), c, modulus) != modular_add(a, modular_add(b, c, modulus), modulus):
+                    return False
+                if modular_multiply(modular_multiply(a, b, modulus), c, modulus) != modular_multiply(a, modular_multiply(b, c, modulus), modulus):
+                    return False
+
+    return True
