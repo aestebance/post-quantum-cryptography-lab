@@ -125,3 +125,14 @@ def verify_identity_elements(modulus: int) -> bool:
             return False
 
     return True
+
+def modular_negate(a: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    canonical = a % modulus
+
+    if canonical == 0:
+        return 0
+
+    return modulus - canonical

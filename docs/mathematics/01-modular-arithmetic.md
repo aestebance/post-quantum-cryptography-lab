@@ -3429,3 +3429,306 @@ contains 114 passing tests.
 
 The current tests do not exercise the early-return
 branches associated with failed identity checks.
+### 13.6. Additive Inverse
+
+#### 13.6.1. Definition
+
+Given a binary operation $\star$ with identity
+element $e$, an inverse of an element $a$ is an
+element $b$ satisfying:
+
+$$
+a\star b=b\star a=e
+$$
+
+Since the additive identity is zero, the additive
+inverse satisfies:
+
+$$
+a+b=0
+$$
+
+In ordinary arithmetic, the additive inverse
+of $a$ is $-a$.
+
+#### 13.6.2. Modular Additive Inverse
+
+In modular arithmetic, the additive inverse
+satisfies:
+
+$$
+a+b\equiv0\pmod m
+$$
+
+Rearranging:
+
+$$
+b\equiv-a\pmod m
+$$
+
+The canonical representative of the additive
+inverse is therefore:
+
+$$
+b=(-a)\bmod m
+$$
+
+For example, given $a=3$ and $m=7$:
+
+$$
+(-3)\bmod7=4
+$$
+
+Verification:
+
+$$
+(3+4)\bmod7=0
+$$
+
+#### 13.6.3. Additive Inverse Table
+
+The additive inverses in $\mathbb{Z}_7$ are:
+
+| Element | Additive inverse |
+|---|---|
+| 0 | 0 |
+| 1 | 6 |
+| 2 | 5 |
+| 3 | 4 |
+| 4 | 3 |
+| 5 | 2 |
+| 6 | 1 |
+
+Every element has an additive inverse,
+regardless of whether the modulus is prime
+or composite.
+
+#### 13.6.4. Conditional Negation
+
+Let $r$ be the canonical representative of $a$:
+
+$$
+r=a\bmod m
+$$
+
+The additive inverse can be computed without
+performing an additional modular reduction:
+
+$$
+b=
+\begin{cases}
+0 & \text{if }r=0\\
+m-r & \text{if }r\neq0
+\end{cases}
+$$
+
+The zero case requires special handling because
+$m-0=m$ is outside the canonical interval:
+
+$$
+0\leq b<m
+$$
+
+For every nonzero canonical representative:
+
+$$
+1\leq r\leq m-1
+$$
+
+Consequently:
+
+$$
+1\leq m-r\leq m-1
+$$
+
+The resulting additive inverse is therefore
+always a canonical representative.
+
+#### 13.6.5. Proof of Existence
+
+For any positive modulus $m$ and any nonzero
+canonical representative $a$, choose:
+
+$$
+b=m-a
+$$
+
+Then:
+
+$$
+(a+b)\bmod m
+=(a+m-a)\bmod m
+=m\bmod m
+=0
+$$
+
+For $a=0$, choose $b=0$.
+
+Therefore, every element of $\mathbb{Z}_m$
+has an additive inverse.
+
+#### 13.6.6. Proof of Uniqueness
+
+Suppose that an element $a$ has two canonical
+additive inverses, $b$ and $c$.
+
+$$
+a+b\equiv0\pmod m
+$$
+
+$$
+a+c\equiv0\pmod m
+$$
+
+Subtracting both congruences:
+
+$$
+b-c\equiv0\pmod m
+$$
+
+Therefore:
+
+$$
+b\equiv c\pmod m
+$$
+
+Since both are canonical representatives of
+the same equivalence class:
+
+$$
+b=c
+$$
+
+The canonical additive inverse is unique.
+
+#### 13.6.7. Involution Property
+
+Modular negation is an involution.
+
+Applying negation twice returns the original
+residue class:
+
+$$
+-(-a)\equiv a\pmod m
+$$
+
+When using canonical representatives:
+
+$$
+((-(-a\bmod m))\bmod m)=a\bmod m
+$$
+
+An element is its own additive inverse if:
+
+$$
+a\equiv-a\pmod m
+$$
+
+Equivalently:
+
+$$
+2a\equiv0\pmod m
+$$
+
+For odd moduli, zero is the only element
+satisfying this property.
+
+For even moduli, both zero and $m/2$
+are their own additive inverses.
+
+#### 13.6.8. Python Implementation
+
+```python
+def modular_negate(a: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    canonical = a % modulus
+
+    if canonical == 0:
+        return 0
+
+    return modulus - canonical
+```
+
+The implementation:
+
+- Validates the modulus.
+- Reduces the input to its canonical representative.
+- Handles zero explicitly.
+- Computes the inverse using conditional subtraction.
+- Supports positive and negative integers.
+- Supports prime and composite moduli.
+- Supports modulus 1.
+
+Only one modular reduction is required.
+
+#### 13.6.9. Computational Complexity
+
+The algorithm performs a bounded number of
+arithmetic operations without loops or recursion.
+
+| Metric | Maximum |
+|---|---|
+| Modular reductions | 1 |
+| Comparisons | 2 |
+| Subtractions | 1 |
+| Time complexity | $\Theta(1)$ |
+| Auxiliary space | $\Theta(1)$ |
+
+These complexity bounds assume the unit-cost
+arithmetic model.
+
+For arbitrary-precision integers, the actual
+computational cost depends on the bit length
+of the operands.
+
+#### 13.6.10. Cryptographic Relevance
+
+Additive inverses are fundamental to modular
+arithmetic and algebraic structures.
+
+Relevant applications include:
+
+- Modular subtraction.
+- Elliptic curve point negation.
+- Finite field arithmetic.
+- Polynomial negation.
+- Polynomial ring arithmetic.
+- Lattice-based cryptography.
+- Module-LWE and Module-SIS constructions.
+
+Unlike multiplicative inverses, additive inverses
+exist for every element under every positive
+modulus.
+
+#### 13.6.11. Security Considerations
+
+The implementation contains a conditional branch
+whose execution depends on the reduced operand.
+
+Python arbitrary-precision arithmetic does not
+provide constant-time execution guarantees.
+
+This implementation is intended for educational
+purposes and must not be used directly for
+production cryptographic operations involving
+secret values.
+
+#### 13.6.12. Unit Testing
+
+The test suite verifies:
+
+- Expected additive inverse values.
+- Positive and negative inputs.
+- Zero and multiples of the modulus.
+- Prime and composite moduli.
+- Modulus 1.
+- Self-inverse elements.
+- Invalid moduli.
+- Canonical representative bounds.
+- The additive inverse property.
+- The involution property.
+
+At this stage, the modular arithmetic test suite
+contains 131 passing tests.

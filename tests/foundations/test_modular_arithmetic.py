@@ -10,6 +10,7 @@ from cryptography_lab.foundations.modular_arithmetic import (
     verify_associativity,
     verify_distributivity,
     verify_identity_elements,
+    modular_negate,
 )
 
 
@@ -168,3 +169,33 @@ def test_verify_identity_elements(modulus):
 def test_verify_identity_elements_invalid_modulus(modulus):
     with pytest.raises(ValueError):
         verify_identity_elements(modulus)
+
+@pytest.mark.parametrize("a, modulus, expected", [
+    (3, 7, 4),
+    (4, 7, 3),
+    (0, 7, 0),
+    (1, 7, 6),
+    (6, 7, 1),
+    (-3, 7, 3),
+    (-17, 7, 3),
+    (17, 7, 4),
+    (14, 7, 0),
+    (-14, 7, 0),
+    (25, 1, 0),
+    (1, 2, 1),
+    (4, 8, 4),
+    (999, 1000, 1),
+])
+def test_modular_negate(a, modulus, expected):
+    result = modular_negate(a, modulus)
+
+    assert result == expected
+    assert 0 <= result < modulus
+    assert modular_add(a, result, modulus) == 0
+    assert modular_negate(result, modulus) == a % modulus
+
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_modular_negate_invalid_modulus(modulus):
+    with pytest.raises(ValueError):
+        modular_negate(3, modulus)
