@@ -3162,3 +3162,270 @@ branches associated with failed distributivity checks.
 The optimized verifier also does not independently
 validate every algebraic assumption used by its
 symmetry reduction.
+### 13.5. Identity Elements
+
+#### 13.5.1. Definition
+
+An identity element is an element that leaves every
+other element unchanged under a given binary operation.
+
+A binary operation $\star$ on a set $S$ has an
+identity element $e\in S$ if:
+
+$$
+\forall a\in S,\quad a\star e=e\star a=a
+$$
+
+An identity element must satisfy both conditions:
+
+- Left identity: $e\star a=a$.
+- Right identity: $a\star e=a$.
+
+An element satisfying both conditions is called
+a two-sided identity.
+
+#### 13.5.2. Additive Identity
+
+The additive identity in modular arithmetic is zero.
+
+$$
+(a+0)\bmod m=a\bmod m
+$$
+
+$$
+(0+a)\bmod m=a\bmod m
+$$
+
+For every canonical representative $a\in\mathbb{Z}_m$:
+
+$$
+a\bmod m=a
+$$
+
+Therefore:
+
+$$
+e_{\text{add}}=0
+$$
+
+This property holds for every positive modulus.
+
+#### 13.5.3. Multiplicative Identity
+
+The multiplicative identity is the residue class
+of one.
+
+$$
+(a\cdot1)\bmod m=a\bmod m
+$$
+
+$$
+(1\cdot a)\bmod m=a\bmod m
+$$
+
+Its canonical representative is:
+
+$$
+e_{\text{mul}}=1\bmod m
+$$
+
+For every modulus $m\geq2$, the multiplicative
+identity is represented by 1.
+
+For modulus 1:
+
+$$
+1\bmod1=0
+$$
+
+Consequently, the additive and multiplicative
+identities coincide when $m=1$.
+
+#### 13.5.4. Identity Element of Modular Subtraction
+
+Zero is always a right identity for modular
+subtraction:
+
+$$
+(a-0)\bmod m=a\bmod m
+$$
+
+However, for zero to be a left identity:
+
+$$
+0-a\equiv a\pmod m
+$$
+
+Rearranging:
+
+$$
+2a\equiv0\pmod m
+$$
+
+For $m\geq2$, choosing $a=1$ gives:
+
+$$
+2\equiv0\pmod m
+$$
+
+Therefore, the modulus must divide 2.
+
+For modulus 1, the property holds trivially.
+
+Consequently, modular subtraction has a two-sided
+identity if and only if:
+
+$$
+m\in\{1,2\}
+$$
+
+#### 13.5.5. Summary
+
+| Operation | Identity | Valid moduli |
+|---|---|---|
+| Modular addition | $0$ | All positive moduli |
+| Modular multiplication | $1\bmod m$ | All positive moduli |
+| Modular subtraction | $0$ | Only $m=1,2$ |
+
+#### 13.5.6. Python Implementation
+
+```python
+def verify_identity_elements(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    add_identity = 0
+    mul_identity = 1 % modulus
+
+    for a in range(modulus):
+        if modular_add(a, add_identity, modulus) != a:
+            return False
+        if modular_add(add_identity, a, modulus) != a:
+            return False
+        if modular_multiply(a, mul_identity, modulus) != a:
+            return False
+        if modular_multiply(mul_identity, a, modulus) != a:
+            return False
+
+    return True
+```
+
+The implementation explicitly verifies both left
+and right identities without relying on commutativity.
+
+Modular subtraction is excluded because it does
+not possess a two-sided identity for every
+positive modulus.
+
+#### 13.5.7. Computational Complexity
+
+The algorithm examines all $m$ canonical
+representatives.
+
+Each iteration requires:
+
+- Two modular addition calls.
+- Two modular multiplication calls.
+
+Assuming all comparisons succeed, the exact number
+of modular function calls is:
+
+$$
+T(m)=4m
+$$
+
+Under the unit-cost arithmetic model:
+
+$$
+\Theta(m)
+$$
+
+Let $n$ represent the bit length of the modulus.
+
+$$
+2^{n-1}\leq m\leq2^n-1
+$$
+
+The worst-case number of modular function calls is:
+
+$$
+T(n)=4(2^n-1)
+$$
+
+Therefore, the complexity with respect to the
+input bit length is:
+
+$$
+\Theta(2^n)
+$$
+
+The algorithm maintains a constant number of
+variables and intermediate results.
+
+| Metric | Complexity |
+|---|---|
+| Modular function calls | $4m$ |
+| Time complexity | $\Theta(m)$ |
+| Complexity in input bits | $\Theta(2^n)$ |
+| Auxiliary space | $\Theta(1)$ |
+
+These bounds assume unit-cost arithmetic.
+
+#### 13.5.8. Cryptographic Relevance
+
+Identity elements are essential to the definition
+of algebraic inverses and structures such as
+groups, rings, and fields.
+
+Relevant cryptographic applications include:
+
+- Modular multiplicative inverses.
+- Modular exponentiation.
+- RSA key generation.
+- Elliptic curve group operations.
+- Polynomial ring arithmetic.
+- Lattice-based cryptography.
+
+For example, RSA requires a private exponent $d$
+satisfying:
+
+$$
+ed\equiv1\pmod{\varphi(N)}
+$$
+
+The value 1 represents the multiplicative identity.
+
+Identity elements are also used to initialize
+accumulators in arithmetic algorithms.
+
+An additive accumulator starts at zero, while a
+multiplicative accumulator starts at the
+multiplicative identity.
+
+#### 13.5.9. Limitations and Security Considerations
+
+Exhaustive verification does not constitute a
+general mathematical proof.
+
+Although the algorithm is linear with respect to
+the numeric value of the modulus, it is exponential
+with respect to its binary representation length.
+
+The implementation is educational and is not
+designed for constant-time execution.
+
+#### 13.5.10. Unit Testing
+
+The implementation is tested using:
+
+- Prime moduli.
+- Composite moduli.
+- Modulus 1.
+- Modulus 2.
+- Invalid moduli.
+
+At this stage, the modular arithmetic test suite
+contains 114 passing tests.
+
+The current tests do not exercise the early-return
+branches associated with failed identity checks.

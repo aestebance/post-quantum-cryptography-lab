@@ -106,3 +106,22 @@ def verify_distributivity(modulus: int) -> bool:
                     return False
 
     return True
+
+def verify_identity_elements(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    add_identity = 0
+    mul_identity = 1 % modulus
+
+    for a in range(modulus):
+        if modular_add(a, add_identity, modulus) != a:
+            return False
+        if modular_add(add_identity, a, modulus) != a:
+            return False
+        if modular_multiply(a, mul_identity, modulus) != a:
+            return False
+        if modular_multiply(mul_identity, a, modulus) != a:
+            return False
+
+    return True
