@@ -10,11 +10,11 @@ post-quantum cryptographic migration.
 ### Current Progress
 
 - Current phase: Phase 1 — Mathematical Foundations.
-- Last completed unit: 1.2 — Modular Multiplicative Inverse.
-- Current unit: 1.3 — Greatest Common Divisor.
-- Current topic: Introduction to the Greatest Common Divisor.
-- Completed units in current phase: 2/15.
-- Passing unit tests: 156.
+- Last completed unit: 1.3 — Greatest Common Divisor.
+- Current unit: 1.4 — Bézout's Identity and Extended Euclidean Algorithm.
+- Current topic: Introduction to Bézout's Identity.
+- Completed units in current phase: 3/15.
+- Passing unit tests: 196.
 
 ### Completion Criteria
 
@@ -101,10 +101,40 @@ where applicable.
 - [Python implementation](src/cryptography_lab/foundations/modular_arithmetic.py)
 - [Unit tests](tests/foundations/test_modular_arithmetic.py)
 
+### 1.3. Greatest Common Divisor — Completed
+
+- [x] Divisibility.
+- [x] Definition of the greatest common divisor.
+- [x] Properties of the greatest common divisor.
+- [x] Coprime integers.
+- [x] Handling negative integers and zero operands.
+- [x] Brute-force GCD algorithm.
+- [x] Euclidean algorithm.
+- [x] Mathematical correctness proof.
+- [x] Termination proof.
+- [x] Computational complexity analysis.
+- [x] Complexity with respect to input bit length.
+- [x] Cryptographic applications.
+- [x] Unit testing.
+
+#### Results
+
+- 2 implemented Python functions.
+- 40 additional passing unit tests.
+- 196 cumulative passing unit tests.
+- Mathematical correctness and termination proofs.
+- Comparison of exponential and linear iteration complexity with respect to input bit length.
+- Mathematical documentation.
+
+#### Resources
+
+- [Mathematical notes](docs/mathematics/03-greatest-common-divisor.md)
+- [Python implementation](src/cryptography_lab/foundations/number_theory.py)
+- [Unit tests](tests/foundations/test_number_theory.py)
+
 
 ### Remaining Units
 
-- [ ] 1.3. Greatest common divisor and Euclidean algorithm.
 - [ ] 1.4. Bézout's identity and extended Euclidean algorithm.
 - [ ] 1.5. Prime numbers and Sieve of Eratosthenes.
 - [ ] 1.6. Modular exponentiation and Square-and-Multiply.
