@@ -3,16 +3,16 @@ import pytest
 from cryptography_lab.foundations.modular_arithmetic import (
     is_congruent,
     modular_add,
+    modular_inverse_brute_force,
     modular_multiply,
+    modular_negate,
     modular_subtract,
+    verify_associativity,
     verify_closure,
     verify_commutativity,
-    verify_associativity,
     verify_distributivity,
     verify_identity_elements,
-    modular_negate,
-    modular_inverse_brute_force,
-)
+    )
 
 
 @pytest.mark.parametrize(
