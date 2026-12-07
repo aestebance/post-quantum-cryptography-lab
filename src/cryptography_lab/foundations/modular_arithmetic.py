@@ -83,3 +83,26 @@ def verify_associativity(modulus: int) -> bool:
                     return False
 
     return True
+
+def verify_distributivity(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(modulus):
+            ab = modular_multiply(a, b, modulus)
+            
+            for c in range(b, modulus):
+                ac = modular_multiply(a, c, modulus)
+
+                if modular_multiply(
+                    a, modular_add(b, c, modulus), modulus
+                ) != modular_add(ab, ac, modulus):
+                    return False
+
+                if modular_multiply(
+                    a, modular_subtract(b, c, modulus), modulus
+                ) != modular_subtract(ab, ac, modulus):
+                    return False
+
+    return True

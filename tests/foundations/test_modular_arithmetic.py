@@ -8,6 +8,7 @@ from cryptography_lab.foundations.modular_arithmetic import (
     verify_closure,
     verify_commutativity,
     verify_associativity,
+    verify_distributivity,
 )
 
 
@@ -146,3 +147,13 @@ def test_verify_associativity(modulus):
 def test_verify_associativity_invalid_modulus(modulus):
     with pytest.raises(ValueError):
         verify_associativity(modulus)
+
+@pytest.mark.parametrize("modulus", [1, 2, 3, 7, 8, 11, 12, 20])
+def test_verify_distributivity(modulus):
+    assert verify_distributivity(modulus) is True
+
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_verify_distributivity_invalid_modulus(modulus):
+    with pytest.raises(ValueError):
+        verify_distributivity(modulus)

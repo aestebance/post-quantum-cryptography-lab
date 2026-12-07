@@ -2410,3 +2410,755 @@ contains 92 passing tests.
 
 The current tests do not exercise the early-return
 branches associated with failed associativity checks.
+### 13.4. Distributivity
+
+#### 13.4.1. Definition
+
+Unlike commutativity and associativity, distributivity
+describes the relationship between two binary operations.
+
+A binary operation $\star$ is left-distributive over
+another binary operation $\circ$ if:
+
+$$
+a\star(b\circ c)=(a\star b)\circ(a\star c)
+$$
+
+It is right-distributive if:
+
+$$
+(a\circ b)\star c=(a\star c)\circ(b\star c)
+$$
+
+When the outer operation is commutative, left
+distributivity implies right distributivity.
+
+#### 13.4.2. Distributivity of Multiplication over Addition
+
+Modular multiplication is distributive over modular
+addition for every positive modulus.
+
+$$
+a(b+c)\equiv ab+ac\pmod m
+$$
+
+Using the operand reduction property:
+
+$$
+(a((b+c)\bmod m))\bmod m
+$$
+
+$$
+=(a(b+c))\bmod m
+$$
+
+Applying ordinary distributivity:
+
+$$
+=(ab+ac)\bmod m
+$$
+
+Reintroducing the intermediate modular reductions:
+
+$$
+=((ab\bmod m)+(ac\bmod m))\bmod m
+$$
+
+Therefore, distributivity is preserved under modular
+reduction.
+
+**Worked example:**
+
+Let $a=5$, $b=6$, $c=4$, and $m=7$.
+
+Without distributing:
+
+$$
+(5((6+4)\bmod7))\bmod7=1
+$$
+
+After distributing:
+
+$$
+((5\cdot6)\bmod7+(5\cdot4)\bmod7)\bmod7=1
+$$
+
+Both expressions produce the same result.
+
+#### 13.4.3. Distributivity of Multiplication over Subtraction
+
+Modular multiplication is also distributive over
+modular subtraction for every positive modulus.
+
+$$
+a(b-c)\equiv ab-ac\pmod m
+$$
+
+Using the operand reduction property:
+
+$$
+(a((b-c)\bmod m))\bmod m
+$$
+
+$$
+=(a(b-c))\bmod m
+$$
+
+$$
+=(ab-ac)\bmod m
+$$
+
+$$
+=((ab\bmod m)-(ac\bmod m))\bmod m
+$$
+
+**Worked example:**
+
+$$
+(5((6-4)\bmod7))\bmod7=3
+$$
+
+$$
+((5\cdot6)\bmod7-(5\cdot4)\bmod7)\bmod7=3
+$$
+
+Unlike the commutativity and associativity of
+subtraction, this property is not restricted to
+moduli 1 and 2.
+
+#### 13.4.4. Distributivity of Addition over Multiplication
+
+Modular addition is not generally distributive
+over modular multiplication.
+
+Consider the following counterexample:
+
+$$
+a=2,\quad b=3,\quad c=4,\quad m=7
+$$
+
+The left-hand side is:
+
+$$
+(2+3\cdot4)\bmod7=0
+$$
+
+The right-hand side is:
+
+$$
+((2+3)(2+4))\bmod7=2
+$$
+
+Since the results differ, the property does not
+hold for modulus 7.
+
+To determine whether any positive modulus satisfies
+this property universally, consider:
+
+$$
+a+bc\equiv(a+b)(a+c)\pmod m
+$$
+
+Expanding the right-hand side:
+
+$$
+a+bc\equiv a^2+ab+ac+bc\pmod m
+$$
+
+Simplifying:
+
+$$
+a^2+ab+ac-a\equiv0\pmod m
+$$
+
+Factoring:
+
+$$
+a(a+b+c-1)\equiv0\pmod m
+$$
+
+For every modulus $m\geq2$, choose:
+
+$$
+a=1,\quad b=1,\quad c=0
+$$
+
+Substitution gives:
+
+$$
+1(1+1+0-1)\equiv0\pmod m
+$$
+
+$$
+1\equiv0\pmod m
+$$
+
+This requires the modulus to divide 1, which is
+impossible for $m\geq2$.
+
+For modulus 1, the property holds trivially because
+zero is the only canonical representative.
+
+Therefore, modular addition is distributive over
+modular multiplication if and only if:
+
+$$
+m=1
+$$
+
+#### 13.4.5. Summary
+
+| Outer operation | Inner operation | Distributive |
+|---|---|---|
+| Multiplication | Addition | Always |
+| Multiplication | Subtraction | Always |
+| Addition | Multiplication | Only $m=1$ |
+
+#### 13.4.6. Exhaustive Verification
+
+The original implementation examines every ordered
+triple of canonical representatives:
+
+$$
+(a,b,c)\in\mathbb{Z}_m^3
+$$
+
+The number of triples is:
+
+$$
+P(m)=m^3
+$$
+
+For each triple, the algorithm verifies:
+
+$$
+a(b+c)\equiv ab+ac\pmod m
+$$
+
+$$
+a(b-c)\equiv ab-ac\pmod m
+$$
+
+Each equality requires five modular function calls.
+
+| Function | Addition check | Subtraction check | Total |
+|---|---|---|---|
+| Modular addition | 2 | 0 | 2 |
+| Modular subtraction | 0 | 2 | 2 |
+| Modular multiplication | 3 | 3 | 6 |
+| Total | 5 | 5 | 10 |
+
+Assuming all comparisons succeed, the exact number
+of modular function calls is:
+
+$$
+T(m)=10m^3
+$$
+
+Under the unit-cost arithmetic model:
+
+$$
+\Theta(m^3)
+$$
+
+#### 13.4.7. Complexity with Respect to Input Bit Length
+
+Let $n$ represent the number of bits required to
+encode the positive modulus $m$.
+
+$$
+2^{n-1}\leq m\leq2^n-1
+$$
+
+For the largest modulus representable with $n$ bits:
+
+$$
+T(n)=10(2^n-1)^3
+$$
+
+The dominant term is proportional to:
+
+$$
+(2^n)^3=2^{3n}=8^n
+$$
+
+Therefore, under the unit-cost arithmetic model:
+
+$$
+\Theta(8^n)
+$$
+
+The algorithm is cubic with respect to the numeric
+value of the modulus but exponential with respect
+to its binary representation length.
+
+#### 13.4.8. Auxiliary Space Complexity
+
+The algorithm does not store the operand triples
+in a collection.
+
+It maintains a constant number of variables,
+iterators, and intermediate results.
+
+Under the assumption that integers occupy a
+constant amount of memory:
+
+$$
+\Theta(1)
+$$
+
+Python integers have arbitrary precision, so their
+actual memory requirements depend on their bit length.
+
+The unit-cost model also abstracts away the actual
+cost of arbitrary-precision arithmetic.
+
+#### 13.4.9. Common Subexpression Elimination (CSE)
+
+Common Subexpression Elimination is an optimization
+technique that avoids evaluating identical
+expressions multiple times.
+
+The original implementation calculates the following
+products twice per triple:
+
+$$
+ab\bmod m
+$$
+
+$$
+ac\bmod m
+$$
+
+Both products can be calculated once and reused
+in the two distributivity checks.
+
+```python
+ab = modular_multiply(a, b, modulus)
+ac = modular_multiply(a, c, modulus)
+```
+
+The number of calls per triple changes as follows:
+
+| Function | Original | Optimized |
+|---|---|---|
+| Modular addition | 2 | 2 |
+| Modular subtraction | 2 | 2 |
+| Modular multiplication | 6 | 4 |
+| Total | 10 | 8 |
+
+The resulting number of calls is:
+
+$$
+T_{\text{CSE}}(m)=8m^3
+$$
+
+The relative reduction is:
+
+$$
+R=1-\frac{8m^3}{10m^3}=0.2
+$$
+
+Therefore, CSE eliminates 20% of the original
+modular function calls.
+
+This optimization assumes deterministic operations
+without relevant side effects.
+
+#### 13.4.10. Loop-Invariant Code Motion (LICM)
+
+Loop-Invariant Code Motion is an optimization
+technique that moves computations outside a loop
+when their results do not depend on that loop's
+iteration variable.
+
+Consider the following implementation:
+
+```python
+for a in range(modulus):
+    for b in range(modulus):
+        for c in range(modulus):
+            ab = modular_multiply(a, b, modulus)
+            ac = modular_multiply(a, c, modulus)
+```
+
+The product `ab` does not depend on `c`.
+
+Therefore, it can be moved outside the innermost loop:
+
+```python
+for a in range(modulus):
+    for b in range(modulus):
+        ab = modular_multiply(a, b, modulus)
+
+        for c in range(modulus):
+            ac = modular_multiply(a, c, modulus)
+```
+
+The product `ab` is now calculated once per pair
+instead of once per triple.
+
+The resulting number of calls is:
+
+$$
+T_{\text{LICM}}(m)=m^2+7m^3
+$$
+
+The relative reduction compared with the original
+implementation is:
+
+$$
+R(m)=1-\frac{7m^3+m^2}{10m^3}
+$$
+
+Simplifying:
+
+$$
+R(m)=\frac{3}{10}-\frac{1}{10m}
+$$
+
+As the modulus increases:
+
+$$
+\lim_{m\to\infty}R(m)=0.3
+$$
+
+The combined CSE and LICM optimizations approach
+a 30% reduction in modular function calls.
+
+#### 13.4.11. Optimization Through Symmetry
+
+Additional redundant comparisons can be eliminated
+by exploiting algebraic symmetry.
+
+**Distributivity over addition**
+
+Consider:
+
+$$
+a(b+c)\equiv ab+ac\pmod m
+$$
+
+Exchanging $b$ and $c$ produces:
+
+$$
+a(c+b)\equiv ac+ab\pmod m
+$$
+
+By commutativity of addition, both comparisons
+are equivalent.
+
+**Distributivity over subtraction**
+
+Consider:
+
+$$
+a(b-c)\equiv ab-ac\pmod m
+$$
+
+Exchanging $b$ and $c$ produces:
+
+$$
+a(c-b)\equiv ac-ab\pmod m
+$$
+
+Using the following identities:
+
+$$
+c-b=-(b-c)
+$$
+
+$$
+ac-ab=-(ab-ac)
+$$
+
+And the compatibility of multiplication with
+additive negation:
+
+$$
+a(-x)=-(ax)
+$$
+
+The reversed equality is equivalent to:
+
+$$
+-a(b-c)\equiv-(ab-ac)\pmod m
+$$
+
+Negating both sides preserves congruence.
+
+Consequently, the original and reversed comparisons
+are mathematically equivalent.
+
+Unlike addition, the numerical results of the
+subtraction checks may differ after exchanging
+the operands.
+
+However, the validity of the equality is preserved.
+
+This reasoning assumes that the implementations
+respect the underlying algebraic identities,
+including compatibility with additive negation.
+
+Therefore, it is sufficient under these assumptions
+to examine triples satisfying:
+
+$$
+0\leq b\leq c<m
+$$
+
+The diagonal cases where $b=c$ must be retained
+because distributivity over addition does not
+follow automatically from operand equality.
+
+#### 13.4.12. Number of Iterations After Symmetry Reduction
+
+The number of distinct pairs satisfying $b<c$ is:
+
+$$
+\frac{m(m-1)}{2}
+$$
+
+Including the $m$ diagonal pairs:
+
+$$
+\frac{m(m-1)}{2}+m
+$$
+
+Simplifying:
+
+$$
+\frac{m^2+m}{2}
+$$
+
+Since the operand $a$ can take $m$ different values,
+the total number of triples is:
+
+$$
+P(m)=m\frac{m^2+m}{2}
+$$
+
+Therefore:
+
+$$
+P(m)=\frac{m^3+m^2}{2}
+$$
+
+The number of modular function calls consists of:
+
+- One multiplication per pair $(a,b)$.
+- Seven modular function calls per retained triple.
+
+Consequently:
+
+$$
+T(m)=m^2+7\frac{m^3+m^2}{2}
+$$
+
+Simplifying:
+
+$$
+T(m)=\frac{7m^3+9m^2}{2}
+$$
+
+#### 13.4.13. Optimized Python Implementation
+
+The final implementation combines three optimization
+techniques:
+
+- Common Subexpression Elimination.
+- Loop-Invariant Code Motion.
+- Symmetry reduction.
+
+```python
+def verify_distributivity(modulus: int) -> bool:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    for a in range(modulus):
+        for b in range(modulus):
+            ab = modular_multiply(a, b, modulus)
+
+            for c in range(b, modulus):
+                ac = modular_multiply(a, c, modulus)
+
+                if modular_multiply(
+                    a, modular_add(b, c, modulus), modulus
+                ) != modular_add(ab, ac, modulus):
+                    return False
+
+                if modular_multiply(
+                    a, modular_subtract(b, c, modulus), modulus
+                ) != modular_subtract(ab, ac, modulus):
+                    return False
+
+    return True
+```
+
+The implementation verifies left distributivity.
+
+Right distributivity follows from the commutativity
+of multiplication, provided that this property
+holds for the underlying operation.
+
+#### 13.4.14. Combined Optimization Analysis
+
+The relative reduction in modular function calls
+compared with the original implementation is:
+
+$$
+R(m)=1-\frac{T_{\text{optimized}}(m)}
+{T_{\text{original}}(m)}
+$$
+
+Substituting both expressions:
+
+$$
+R(m)=1-\frac{7m^3+9m^2}{20m^3}
+$$
+
+Simplifying:
+
+$$
+R(m)=0.65-\frac{0.45}{m}
+$$
+
+As the modulus increases:
+
+$$
+\lim_{m\to\infty}R(m)=0.65
+$$
+
+The combined optimizations approach a 65% reduction
+in the number of modular function calls.
+
+| Modulus | Original calls | Optimized calls | Reduction |
+|---|---|---|---|
+| 1 | 10 | 8 | 20% |
+| 2 | 80 | 46 | 42.5% |
+| 10 | 10000 | 3950 | 60.5% |
+| 100 | 10000000 | 3545000 | 64.55% |
+| 1000 | 10000000000 | 3504500000 | 64.955% |
+
+These figures represent theoretical function call
+counts, not measured execution times.
+
+#### 13.4.15. Complexity Comparison
+
+| Implementation | Modular function calls |
+|---|---|
+| Original | $10m^3$ |
+| CSE | $8m^3$ |
+| CSE + LICM | $7m^3+m^2$ |
+| CSE + LICM + symmetry | $\frac{7m^3+9m^2}{2}$ |
+
+All four implementations retain the same
+asymptotic complexity under the unit-cost model.
+
+| Metric | Original | Optimized |
+|---|---|---|
+| Time complexity | $\Theta(m^3)$ | $\Theta(m^3)$ |
+| Complexity in input bits | $\Theta(8^n)$ | $\Theta(8^n)$ |
+| Auxiliary space | $\Theta(1)$ | $\Theta(1)$ |
+
+The optimizations reduce constant factors and
+redundant computations without changing the
+dominant asymptotic growth rate.
+
+All exact function call counts assume that every
+required comparison succeeds.
+
+#### 13.4.16. Cryptographic Relevance
+
+Distributivity is fundamental to the algebraic
+structures used in classical and post-quantum
+cryptography.
+
+Relevant applications include:
+
+- Modular arithmetic.
+- Ring arithmetic.
+- Finite field arithmetic.
+- Polynomial multiplication.
+- Matrix-vector multiplication.
+- Lattice-based cryptography.
+- Learning With Errors (LWE).
+- Module Learning With Errors (Module-LWE).
+- Module Short Integer Solution (Module-SIS).
+
+For example, polynomial multiplication relies on
+distributivity to expand products:
+
+$$
+(a+bx)(c+dx)=ac+(ad+bc)x+bdx^2
+$$
+
+When polynomial coefficients belong to a modular
+ring, the same distributive property is preserved.
+
+This is particularly relevant to ML-KEM and ML-DSA,
+which operate on algebraic structures involving
+polynomial rings and modules.
+
+The optimization techniques studied in this section
+are also relevant to cryptographic implementations,
+where avoiding redundant arithmetic can improve
+performance.
+
+#### 13.4.17. Limitations and Security Considerations
+
+Exhaustive verification for a finite set of moduli
+does not constitute a general mathematical proof.
+
+Symmetry reduction assumes that the underlying
+operations satisfy the algebraic identities used
+to establish equivalence between comparisons.
+
+Consequently, the optimized verifier may fail to
+detect certain implementation defects that a fully
+exhaustive verifier would detect.
+
+The reduction in function calls does not guarantee
+an equivalent reduction in execution time.
+
+Actual performance depends on factors such as:
+
+- Integer representation.
+- Arithmetic operation costs.
+- Interpreter overhead.
+- Memory access patterns.
+- Hardware architecture.
+
+Performance improvements must be validated through
+benchmarking.
+
+The implementation remains exponential with respect
+to the bit length of the modulus and is therefore
+unsuitable for exhaustive verification of
+cryptographic-sized moduli.
+
+The implementation is educational and is not
+designed for constant-time execution.
+
+#### 13.4.18. Unit Testing
+
+The distributivity implementation is tested using:
+
+- Prime moduli.
+- Composite moduli.
+- Modulus 1.
+- Modulus 2.
+- Invalid moduli.
+
+The optimized implementation passes the same test
+suite as the original implementation.
+
+At this stage, the modular arithmetic test suite
+contains 103 passing tests.
+
+The current tests do not exercise the early-return
+branches associated with failed distributivity checks.
+
+The optimized verifier also does not independently
+validate every algebraic assumption used by its
+symmetry reduction.
