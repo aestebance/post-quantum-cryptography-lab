@@ -10,11 +10,11 @@ post-quantum cryptographic migration.
 ### Current Progress
 
 - Current phase: Phase 1 — Mathematical Foundations.
-- Last completed unit: 1.1 — Modular Arithmetic.
-- Current unit: 1.2 — Modular Multiplicative Inverse.
-- Current topic: Introduction to Modular Multiplicative Inverses.
-- Completed units in current phase: 1/15.
-- Passing unit tests: 131.
+- Last completed unit: 1.2 — Modular Multiplicative Inverse.
+- Current unit: 1.3 — Greatest Common Divisor.
+- Current topic: Introduction to the Greatest Common Divisor.
+- Completed units in current phase: 2/15.
+- Passing unit tests: 156.
 
 ### Completion Criteria
 
@@ -59,7 +59,7 @@ where applicable.
 
 #### Results
 
-- 9 implemented Python functions.
+- 10 implemented Python functions.
 - 131 passing unit tests.
 - Mathematical proofs.
 - Computational complexity analysis.
@@ -73,11 +73,39 @@ where applicable.
 - [Unit tests](tests/foundations/test_modular_arithmetic.py)
 
 
+### 1.2. Modular Multiplicative Inverse — Completed
+
+- [x] Definition of multiplicative inverses.
+- [x] Existence conditions.
+- [x] Coprime integers.
+- [x] Prime and composite moduli.
+- [x] Zero divisors.
+- [x] Uniqueness of multiplicative inverses.
+- [x] Brute-force inverse algorithm.
+- [x] Computational complexity.
+- [x] Cryptographic applications.
+- [x] Unit testing.
+
+#### Results
+
+- 1 implemented Python function.
+- 25 additional passing unit tests.
+- 156 cumulative passing unit tests.
+- Mathematical proofs.
+- Computational complexity analysis.
+- Technical documentation.
+
+#### Resources
+
+- [Mathematical notes](docs/mathematics/02-multiplicative-inverse.md)
+- [Python implementation](src/cryptography_lab/foundations/modular_arithmetic.py)
+- [Unit tests](tests/foundations/test_modular_arithmetic.py)
+
+
 ### Remaining Units
 
-- [ ] 1.2. Modular multiplicative inverse.
 - [ ] 1.3. Greatest common divisor and Euclidean algorithm.
-- [ ] 1.4. Bezout's identity and extended Euclidean algorithm.
+- [ ] 1.4. Bézout's identity and extended Euclidean algorithm.
 - [ ] 1.5. Prime numbers and Sieve of Eratosthenes.
 - [ ] 1.6. Modular exponentiation and Square-and-Multiply.
 - [ ] 1.7. Primality testing and Miller-Rabin.

@@ -136,3 +136,16 @@ def modular_negate(a: int, modulus: int) -> int:
         return 0
 
     return modulus - canonical
+
+def modular_inverse_brute_force(a: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    canonical = a % modulus
+    identity = 1 % modulus
+
+    for x in range(modulus):
+        if modular_multiply(canonical, x, modulus) == identity:
+            return x
+
+    raise ValueError("Multiplicative inverse does not exist")

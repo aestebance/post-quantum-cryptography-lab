@@ -11,6 +11,7 @@ from cryptography_lab.foundations.modular_arithmetic import (
     verify_distributivity,
     verify_identity_elements,
     modular_negate,
+    modular_inverse_brute_force,
 )
 
 
@@ -199,3 +200,47 @@ def test_modular_negate(a, modulus, expected):
 def test_modular_negate_invalid_modulus(modulus):
     with pytest.raises(ValueError):
         modular_negate(3, modulus)
+
+@pytest.mark.parametrize("a, modulus, expected", [
+    (3, 7, 5),
+    (4, 7, 2),
+    (1, 7, 1),
+    (6, 7, 6),
+    (3, 8, 3),
+    (5, 8, 5),
+    (7, 8, 7),
+    (7, 15, 13),
+    (17, 7, 5),
+    (-3, 7, 2),
+    (-4, 7, 5),
+    (1, 2, 1),
+    (5, 1, 0),
+    (0, 1, 0),
+])
+def test_modular_inverse_brute_force(a, modulus, expected):
+    result = modular_inverse_brute_force(a, modulus)
+
+    assert result == expected
+    assert 0 <= result < modulus
+    assert modular_multiply(a, result, modulus) == 1 % modulus
+
+@pytest.mark.parametrize("a, modulus", [
+    (0, 7),
+    (2, 8),
+    (4, 8),
+    (6, 15),
+    (7, 7),
+    (14, 7),
+    (-2, 8),
+    (0, 2),
+])
+def test_modular_inverse_brute_force_no_inverse(a, modulus):
+    with pytest.raises(
+        ValueError, match="Multiplicative inverse does not exist"
+    ):
+        modular_inverse_brute_force(a, modulus)
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_modular_inverse_brute_force_invalid_modulus(modulus):
+    with pytest.raises(ValueError, match="Modulus must be positive"):
+        modular_inverse_brute_force(3, modulus)
