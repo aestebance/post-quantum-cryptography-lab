@@ -10,11 +10,11 @@ post-quantum cryptographic migration.
 ### Current Progress
 
 - Current phase: Phase 1 — Mathematical Foundations.
-- Last completed unit: 1.3 — Greatest Common Divisor.
-- Current unit: 1.4 — Bézout's Identity and Extended Euclidean Algorithm.
-- Current topic: Introduction to Bézout's Identity.
-- Completed units in current phase: 3/15.
-- Passing unit tests: 196.
+- Last completed unit: 1.4 — Bézout's Identity and Extended Euclidean Algorithm.
+- Current unit: 1.5 — Prime Numbers and Sieve of Eratosthenes.
+- Current topic: Introduction to Prime Numbers.
+- Completed units in current phase: 4/15.
+- Passing unit tests: 246.
 
 ### Completion Criteria
 
@@ -132,10 +132,45 @@ where applicable.
 - [Python implementation](src/cryptography_lab/foundations/number_theory.py)
 - [Unit tests](tests/foundations/test_number_theory.py)
 
+### 1.4. Bézout's Identity and Extended Euclidean Algorithm — Completed
+
+- [x] Bézout's identity.
+- [x] Bézout coefficients.
+- [x] Relationship with modular multiplicative inverses.
+- [x] Back substitution.
+- [x] Extended Euclidean algorithm.
+- [x] Mathematical proof of correctness.
+- [x] Negative integers and zero operands.
+- [x] Python implementation.
+- [x] Efficient modular multiplicative inverse.
+- [x] Computational complexity.
+- [x] Comparison with brute-force algorithms.
+- [x] Cryptographic applications.
+- [x] Unit testing.
+
+#### Results
+
+- 2 Python functions implemented:
+  - `gcd_extended_euclidean`
+  - `modular_inverse_euclidean`
+- 50 additional unit tests.
+- 246 cumulative passing unit tests.
+- Constructive proof of Bézout's identity.
+- Linear worst-case iteration complexity with respect to input bit length.
+- Efficient modular inverse calculation.
+- Educational RSA private exponent calculation.
+- Complete mathematical and technical documentation.
+
+#### Resources
+
+- [Mathematical notes](docs/mathematics/04-bezout-identity.md)
+- [Number theory implementation](src/cryptography_lab/foundations/number_theory.py)
+- [Modular arithmetic implementation](src/cryptography_lab/foundations/modular_arithmetic.py)
+- [Number theory tests](tests/foundations/test_number_theory.py)
+- [Modular arithmetic tests](tests/foundations/test_modular_arithmetic.py)
 
 ### Remaining Units
 
-- [ ] 1.4. Bézout's identity and extended Euclidean algorithm.
 - [ ] 1.5. Prime numbers and Sieve of Eratosthenes.
 - [ ] 1.6. Modular exponentiation and Square-and-Multiply.
 - [ ] 1.7. Primality testing and Miller-Rabin.

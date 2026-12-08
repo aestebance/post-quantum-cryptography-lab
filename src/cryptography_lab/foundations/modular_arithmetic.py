@@ -1,3 +1,6 @@
+from cryptography_lab.foundations.number_theory import gcd_extended_euclidean
+
+
 def is_congruent(a: int, b: int, modulus: int) -> bool:
     if modulus <= 0:
         raise ValueError("Modulus must be positive")
@@ -155,3 +158,14 @@ def modular_inverse_brute_force(a: int, modulus: int) -> int:
             return x
 
     raise ValueError("Multiplicative inverse does not exist")
+
+def modular_inverse_euclidean(a: int, modulus: int) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    gcd, x, _ = gcd_extended_euclidean(a, modulus)
+
+    if gcd != 1:
+        raise ValueError("Multiplicative inverse does not exist")
+
+    return x % modulus

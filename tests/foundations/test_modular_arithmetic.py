@@ -12,7 +12,8 @@ from cryptography_lab.foundations.modular_arithmetic import (
     verify_commutativity,
     verify_distributivity,
     verify_identity_elements,
-    )
+    modular_inverse_euclidean,
+)
 
 
 @pytest.mark.parametrize(
@@ -244,3 +245,65 @@ def test_modular_inverse_brute_force_no_inverse(a, modulus):
 def test_modular_inverse_brute_force_invalid_modulus(modulus):
     with pytest.raises(ValueError, match="Modulus must be positive"):
         modular_inverse_brute_force(3, modulus)
+
+@pytest.mark.parametrize(
+    "a, modulus, expected",
+    [
+        (3, 7, 5),
+        (4, 7, 2),
+        (1, 7, 1),
+        (6, 7, 6),
+        (3, 8, 3),
+        (5, 8, 5),
+        (7, 8, 7),
+        (7, 15, 13),
+        (17, 7, 5),
+        (-3, 7, 2),
+        (-4, 7, 5),
+        (1, 2, 1),
+        (5, 1, 0),
+        (0, 1, 0),
+        (43, 17, 2),
+        (17, 3120, 2753),
+    ],
+)
+def test_modular_inverse_euclidean(a, modulus, expected):
+    result = modular_inverse_euclidean(a, modulus)
+
+    assert result == expected
+    assert 0 <= result < modulus
+    assert modular_multiply(a, result, modulus) == 1 % modulus
+
+@pytest.mark.parametrize(
+    "a, modulus",
+    [
+        (0, 7),
+        (2, 8),
+        (4, 8),
+        (6, 15),
+        (7, 7),
+        (14, 7),
+        (-2, 8),
+        (0, 2),
+    ],
+)
+def test_modular_inverse_euclidean_nonexistent(a, modulus):
+    with pytest.raises(
+        ValueError, match="Multiplicative inverse does not exist"
+    ):
+        modular_inverse_euclidean(a, modulus)
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_modular_inverse_euclidean_invalid_modulus(modulus):
+    with pytest.raises(ValueError, match="Modulus must be positive"):
+        modular_inverse_euclidean(3, modulus)
+
+@pytest.mark.parametrize("bits", [256, 512, 1024, 2048])
+def test_modular_inverse_euclidean_large_numbers(bits):
+    modulus = 2**bits
+    a = 3
+
+    result = modular_inverse_euclidean(a, modulus)
+
+    assert 0 <= result < modulus
+    assert modular_multiply(a, result, modulus) == 1
