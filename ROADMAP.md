@@ -10,11 +10,11 @@ post-quantum cryptographic migration.
 ### Current Progress
 
 - Current phase: Phase 1 — Mathematical Foundations.
-- Last completed unit: 1.4 — Bézout's Identity and Extended Euclidean Algorithm.
-- Current unit: 1.5 — Prime Numbers and Sieve of Eratosthenes.
-- Current topic: Introduction to Prime Numbers.
-- Completed units in current phase: 4/15.
-- Passing unit tests: 246.
+- Last completed unit: 1.5 — Prime Numbers and Sieve of Eratosthenes.
+- Current unit: 1.6 — Modular Exponentiation.
+- Current topic: Introduction to Modular Exponentiation.
+- Completed units in current phase: 5/15.
+- Passing unit tests: 264.
 
 ### Completion Criteria
 
@@ -169,9 +169,71 @@ where applicable.
 - [Number theory tests](tests/foundations/test_number_theory.py)
 - [Modular arithmetic tests](tests/foundations/test_modular_arithmetic.py)
 
+### 1.5. Prime Numbers and Sieve of Eratosthenes — Completed
+
+- [x] Definition of prime and composite numbers.
+- [x] Fundamental properties of prime numbers.
+- [x] Square root bound for trial division.
+- [x] Elimination of redundant divisor candidates.
+- [x] Fundamental theorem of arithmetic.
+- [x] Uniqueness of prime factorization.
+- [x] Euclid's proof of the infinitude of primes.
+- [x] Prime-counting function.
+- [x] Prime number theorem.
+- [x] Prime number distribution and density.
+- [x] Probability of generating prime candidates.
+- [x] Expected number of attempts for prime generation.
+- [x] Optimization through odd candidate selection.
+- [x] Trial division complexity analysis.
+- [x] Sieve of Eratosthenes.
+  - [x] Algorithm fundamentals.
+  - [x] Elimination of composite numbers.
+  - [x] Starting composite marking at the square of each prime.
+  - [x] Square root processing boundary.
+  - [x] Mathematical justification of algorithm optimizations.
+- [x] Python implementation.
+- [x] Sum of reciprocals of prime numbers.
+- [x] Introduction to Mertens' second theorem.
+- [x] Temporal complexity analysis.
+- [x] Spatial complexity analysis.
+- [x] Complexity with respect to input bit length.
+- [x] Memory requirements and scalability limitations.
+- [x] Introduction to segmented sieves.
+- [x] Cryptographic applications.
+  - [x] RSA prime generation foundations.
+  - [x] Small-prime candidate filtering.
+  - [x] Limitations of exhaustive prime enumeration.
+  - [x] Introduction to probabilistic primality testing.
+- [x] Unit testing and edge-case validation.
+
+#### Results
+
+- 1 Python function implemented:
+  - `sieve_of_eratosthenes`
+- 18 additional passing unit tests.
+- 264 cumulative passing unit tests.
+- 16 cumulative implemented Python functions.
+- Mathematical proof of the infinitude of primes.
+- Mathematical justification of sieve optimizations.
+- Prime number density and generation probability analysis.
+- Expected linear candidate count with respect to prime bit length.
+- Optimized prime enumeration algorithm.
+- Time complexity: O(N log log N).
+- Auxiliary space complexity: Θ(N).
+- Time complexity with respect to input bit length: O(2ⁿ log n).
+- Auxiliary space complexity with respect to input bit length: Θ(2ⁿ).
+- Analysis of cryptographic scalability limitations.
+- Understanding of prime enumeration, primality testing, and integer factorization as distinct computational problems.
+- Mathematical and technical documentation.
+
+#### Resources
+
+- [Mathematical notes](docs/mathematics/05-prime-numbers-and-sieve.md)
+- [Number theory implementation](src/cryptography_lab/foundations/number_theory.py)
+- [Number theory tests](tests/foundations/test_number_theory.py)
+
 ### Remaining Units
 
-- [ ] 1.5. Prime numbers and Sieve of Eratosthenes.
 - [ ] 1.6. Modular exponentiation and Square-and-Multiply.
 - [ ] 1.7. Primality testing and Miller-Rabin.
 - [ ] 1.8. Integer factorization and Pollard's Rho.

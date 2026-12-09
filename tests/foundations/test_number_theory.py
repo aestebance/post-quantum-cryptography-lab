@@ -4,6 +4,7 @@ from cryptography_lab.foundations.number_theory import (
     gcd_brute_force,
     gcd_euclidean,
     gcd_extended_euclidean,
+    sieve_of_eratosthenes,
 )
 
 
@@ -96,3 +97,37 @@ def test_gcd_extended_euclidean(a, b, expected_gcd):
 
 def test_gcd_extended_euclidean_both_zero():
     assert gcd_extended_euclidean(0, 0) == (0, 0, 0)
+
+@pytest.mark.parametrize(
+    "limit, expected",
+    [
+        (-10, []),
+        (-1, []),
+        (0, []),
+        (1, []),
+        (2, [2]),
+        (3, [2, 3]),
+        (4, [2, 3]),
+        (5, [2, 3, 5]),
+        (10, [2, 3, 5, 7]),
+        (20, [2, 3, 5, 7, 11, 13, 17, 19]),
+        (30, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]),
+        (49, [2, 3, 5, 7, 11, 13, 17, 19, 23,
+              29, 31, 37, 41, 43, 47]),
+    ],
+)
+def test_sieve_of_eratosthenes(limit, expected):
+    assert sieve_of_eratosthenes(limit) == expected
+
+@pytest.mark.parametrize(
+    "limit, expected_count",
+    [
+        (100, 25),
+        (1_000, 168),
+        (10_000, 1_229),
+        (100_000, 9_592),
+        (1_000_000, 78_498),
+    ],
+)
+def test_sieve_prime_count(limit, expected_count):
+    assert len(sieve_of_eratosthenes(limit)) == expected_count

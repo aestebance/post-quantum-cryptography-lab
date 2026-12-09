@@ -1,3 +1,5 @@
+from math import isqrt
+
 def gcd_brute_force(a: int, b: int) -> int:
     if a == 0:
         return abs(b)
@@ -29,3 +31,15 @@ def gcd_extended_euclidean(a: int, b: int) -> tuple[int, int, int]:
     if a < 0:
         a, x0, y0 = -a, -x0, -y0
     return a, x0, y0
+
+def sieve_of_eratosthenes(limit: int) -> list[int]:
+    if limit < 2:
+        return []
+
+    primes = [True] * (limit + 1)
+    primes[0] = primes[1] = False
+    for i in range(2, isqrt(limit) + 1):
+        if primes[i]:
+            for j in range(i * i, limit + 1, i):
+                primes[j] = False
+    return [i for i in range(2, limit + 1) if primes[i]]
