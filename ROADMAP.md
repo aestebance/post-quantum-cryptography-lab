@@ -14,7 +14,7 @@ post-quantum cryptographic migration.
 - Current unit: 1.6 — Modular Exponentiation.
 - Current topic: Introduction to Modular Exponentiation.
 - Completed units in current phase: 5/15.
-- Passing unit tests: 264.
+- Passing unit tests: 263.
 
 ### Completion Criteria
 
@@ -210,8 +210,8 @@ where applicable.
 
 - 1 Python function implemented:
   - `sieve_of_eratosthenes`
-- 18 additional passing unit tests.
-- 264 cumulative passing unit tests.
+- 17 additional passing unit tests.
+- 263 cumulative passing unit tests.
 - 16 cumulative implemented Python functions.
 - Mathematical proof of the infinitude of primes.
 - Mathematical justification of sieve optimizations.
