@@ -43,3 +43,15 @@ def sieve_of_eratosthenes(limit: int) -> list[int]:
             for j in range(i * i, limit + 1, i):
                 primes[j] = False
     return [i for i in range(2, limit + 1) if primes[i]]
+
+def is_prime_trial_division(number: int) -> bool:
+    if number < 2:
+        return False
+    if number == 2:
+        return True
+    if number % 2 == 0:
+        return False
+    for i in range(3, isqrt(number) + 1, 2):
+        if number % i == 0:
+            return False
+    return True

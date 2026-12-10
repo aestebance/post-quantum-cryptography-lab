@@ -5,6 +5,7 @@ from cryptography_lab.foundations.number_theory import (
     gcd_euclidean,
     gcd_extended_euclidean,
     sieve_of_eratosthenes,
+    is_prime_trial_division,
 )
 
 
@@ -131,3 +132,51 @@ def test_sieve_of_eratosthenes(limit, expected):
 )
 def test_sieve_prime_count(limit, expected_count):
     assert len(sieve_of_eratosthenes(limit)) == expected_count
+
+@pytest.mark.parametrize(
+    "number",
+    [
+        2,
+        3,
+        5,
+        7,
+        13,
+        17,
+        97,
+        101,
+        997,
+        7919,
+        104729,
+        2147483647,
+    ],
+)
+def test_is_prime_trial_division_prime(number: int) -> None:
+    assert is_prime_trial_division(number) is True
+
+@pytest.mark.parametrize(
+    "number",
+    [
+        4,
+        6,
+        9,
+        15,
+        21,
+        25,
+        49,
+        77,
+        121,
+        221,
+        561,
+        1024,
+        104729**2,
+    ],
+)
+def test_is_prime_trial_division_composite(number: int) -> None:
+    assert is_prime_trial_division(number) is False
+
+@pytest.mark.parametrize(
+    "number",
+    [-100, -7, -1, 0, 1],
+)
+def test_is_prime_trial_division_below_two(number: int) -> None:
+    assert is_prime_trial_division(number) is False

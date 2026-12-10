@@ -10,11 +10,12 @@ post-quantum cryptographic migration.
 ### Current Progress
 
 - Current phase: Phase 1 — Mathematical Foundations.
-- Last completed unit: 1.6 — Modular Exponentiation.
-- Current unit: 1.7 — Primality Testing (Miller-Rabin).
-- Current topic: Introduction to Primality Testing.
-- Completed units in current phase: 6/15.
-- Passing unit tests: 311.
+- Last completed unit: 1.7 — Primality Testing (Miller-Rabin).
+- Current unit: 1.8 — Integer Factorization.
+- Current topic: Introduction to Integer Factorization.
+- Completed units in current phase: 7/15.
+- Implemented Python functions: 20.
+- Passing unit tests: 399.
 
 ### Completion Criteria
 
@@ -387,9 +388,138 @@ where applicable.
 
 ---
 
+### 1.7 — Primality Testing (Miller-Rabin)
+
+#### Theoretical Foundations
+
+- [x] Distinguish prime enumeration, primality testing and integer factorization.
+- [x] Understand deterministic and probabilistic primality testing.
+- [x] Understand one-sided error.
+- [x] Understand the square-root bound for trial division.
+- [x] Analyze Fermat's Little Theorem as a primality criterion.
+- [x] Understand Fermat pseudoprimes.
+- [x] Understand Carmichael numbers.
+- [x] Understand the decomposition N − 1 = 2^s · d.
+- [x] Understand modular squaring chains.
+- [x] Understand trivial and nontrivial square roots of unity.
+- [x] Understand Miller-Rabin acceptance and rejection conditions.
+- [x] Understand strong witnesses and strong liars.
+- [x] Analyze the Miller-Rabin false acceptance probability.
+- [x] Understand the importance of independent and uniformly distributed bases.
+
+#### Mathematical Analysis
+
+- [x] Prove the square-root bound for trial division.
+- [x] Analyze the limitations of Fermat-based primality testing.
+- [x] Prove that prime moduli have only trivial square roots of unity.
+- [x] Prove that prime candidates always pass Miller-Rabin.
+- [x] Demonstrate that a failed round proves compositeness.
+- [x] Analyze the probability bound of 4^(-k).
+- [x] Distinguish conditional false acceptance probability from posterior probability.
+
+The full proof of Fermat's Little Theorem is deferred to Unit 1.9. The group-theoretic proof of the strong liar bound is deferred to Unit 1.11.
+
+#### Manual Exercises
+
+- [x] Perform primality testing through trial division.
+- [x] Identify Fermat pseudoprimes.
+- [x] Analyze Carmichael numbers.
+- [x] Decompose odd candidates into powers of two and odd factors.
+- [x] Calculate modular squaring chains.
+- [x] Identify nontrivial square roots of unity.
+- [x] Recover factors using nontrivial square roots and GCD.
+- [x] Execute Miller-Rabin rounds manually.
+- [x] Identify strong witnesses and strong liars.
+- [x] Calculate the required number of rounds for a target error bound.
+
+#### Python Implementation
+
+- [x] Implement `is_prime_trial_division`.
+- [x] Optimize trial division by excluding even divisors.
+- [x] Use integer square roots.
+- [x] Create the primality testing module.
+- [x] Implement `is_prime_miller_rabin`.
+- [x] Validate candidate numbers and round counts.
+- [x] Implement odd factor decomposition.
+- [x] Reuse modular exponentiation.
+- [x] Reuse modular multiplication.
+- [x] Generate secure random bases using `secrets`.
+- [x] Implement early composite rejection.
+- [x] Avoid circular module dependencies.
+
+#### Testing and Validation
+
+- [x] Test deterministic primality testing.
+- [x] Test known prime numbers.
+- [x] Test known composite numbers.
+- [x] Test Fermat pseudoprimes and Carmichael numbers.
+- [x] Test strong witnesses.
+- [x] Test strong liars.
+- [x] Test multiple rounds with different bases.
+- [x] Control random base generation using pytest monkeypatch.
+- [x] Test invalid round counts.
+- [x] Test boundary conditions.
+- [x] Test early return behavior.
+- [x] Test large Mersenne primes.
+- [x] Test 256-bit composite numbers.
+- [x] Test 512-bit composite numbers.
+- [x] Test 1024-bit composite numbers.
+- [x] Test 2048-bit composite numbers.
+- [x] Execute the complete regression test suite.
+
+#### Computational Complexity
+
+- [x] Analyze trial division complexity.
+- [x] Analyze odd factor decomposition complexity.
+- [x] Analyze modular exponentiation complexity per round.
+- [x] Analyze successive modular squaring complexity.
+- [x] Analyze the impact of the number of rounds.
+- [x] Distinguish unit-cost and bit-complexity models.
+- [x] Derive the O(kn) unit-cost upper bound.
+- [x] Derive the O(kn³) classical bit-complexity upper bound.
+- [x] Analyze auxiliary space complexity.
+- [x] Compare exponential and polynomial scalability.
+
+#### Cryptographic Applications
+
+- [x] Understand RSA prime candidate generation.
+- [x] Understand small-prime prefiltering.
+- [x] Combine the Sieve of Eratosthenes with primality testing.
+- [x] Understand probabilistic prime acceptance.
+- [x] Understand cryptographically secure random base generation.
+- [x] Understand the risks of repeated deterministic bases.
+- [x] Understand educational implementation limitations.
+- [x] Distinguish primality testing from integer factorization.
+
+#### Results
+
+| Metric | Result |
+|---|---:|
+| New implemented functions | 2 |
+| Trial division tests | 30 |
+| Miller-Rabin tests | 58 |
+| New tests | 88 |
+| Total implemented functions | 20 |
+| Total passing tests | 399 |
+| Default Miller-Rabin rounds | 64 |
+| Fixed-composite false acceptance bound | 2^(-128) |
+| Trial division worst-case modular checks | Θ(2^(n/2)) |
+| Miller-Rabin unit-cost upper bound | O(kn) |
+| Miller-Rabin classical bit-cost upper bound | O(kn³) |
+| Miller-Rabin auxiliary space, fixed rounds | O(n) bits |
+
+#### Resources
+
+- `src/cryptography_lab/foundations/number_theory.py`
+- `src/cryptography_lab/foundations/primality.py`
+- `tests/foundations/test_number_theory.py`
+- `tests/foundations/test_primality.py`
+- `docs/mathematics/07-primality-testing.md`
+
+**Status: Completed**
+
 ### Remaining Units
 
-- [ ] 1.7. Primality testing and Miller-Rabin.
 - [ ] 1.8. Integer factorization and Pollard's Rho.
 - [ ] 1.9. Fermat's little theorem and Euler's totient function.
 - [ ] 1.10. Chinese remainder theorem.
