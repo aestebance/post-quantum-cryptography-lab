@@ -13,6 +13,8 @@ from cryptography_lab.foundations.modular_arithmetic import (
     verify_distributivity,
     verify_identity_elements,
     modular_inverse_euclidean,
+    modular_exponentiation_naive,
+    modular_exponentiation_square_and_multiply,
 )
 
 
@@ -307,3 +309,106 @@ def test_modular_inverse_euclidean_large_numbers(bits):
 
     assert 0 <= result < modulus
     assert modular_multiply(a, result, modulus) == 1
+
+@pytest.mark.parametrize(
+    "base, exponent, modulus, expected",
+    [
+        (3, 5, 7, 5),
+        (5, 6, 13, 12),
+        (2, 10, 7, 2),
+        (2, 100, 13, 3),
+        (7, 3, 7, 0),
+        (0, 5, 7, 0),
+        (1, 100, 7, 1),
+        (-3, 3, 7, 1),
+        (-3, 4, 7, 4),
+        (5, 0, 7, 1),
+        (0, 0, 7, 1),
+        (5, 0, 1, 0),
+        (5, 10, 1, 0),
+        (100, 1, 7, 2),
+        (2**256, 10, 2**128 - 1, 1),
+    ],
+)
+def test_modular_exponentiation_naive(
+    base, exponent, modulus, expected
+):
+    result = modular_exponentiation_naive(
+        base, exponent, modulus
+    )
+
+    assert result == expected
+    assert 0 <= result < modulus
+    assert result == pow(base, exponent, modulus)
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_modular_exponentiation_naive_invalid_modulus(modulus):
+    with pytest.raises(ValueError, match="Modulus must be positive"):
+        modular_exponentiation_naive(3, 5, modulus)
+
+@pytest.mark.parametrize("exponent", [-1, -5, -100])
+def test_modular_exponentiation_naive_invalid_exponent(exponent):
+    with pytest.raises(ValueError, match="Exponent must be non-negative"):
+        modular_exponentiation_naive(3, exponent, 7)
+
+@pytest.mark.parametrize(
+    "base, exponent, modulus, expected",
+    [
+        (3, 5, 7, 5),
+        (5, 6, 13, 12),
+        (5, 11, 13, 8),
+        (7, 13, 19, 7),
+        (11, 25, 23, 20),
+        (2, 10, 7, 2),
+        (2, 100, 13, 3),
+        (7, 3, 7, 0),
+        (0, 5, 7, 0),
+        (1, 100, 7, 1),
+        (-3, 3, 7, 1),
+        (-3, 4, 7, 4),
+        (5, 0, 7, 1),
+        (0, 0, 7, 1),
+        (5, 0, 1, 0),
+        (5, 10, 1, 0),
+        (100, 1, 7, 2),
+    ],
+)
+def test_modular_exponentiation_square_and_multiply(
+    base, exponent, modulus, expected
+):
+    result = modular_exponentiation_square_and_multiply(
+        base, exponent, modulus
+    )
+
+    assert result == expected
+    assert 0 <= result < modulus
+    assert result == pow(base, exponent, modulus)
+
+@pytest.mark.parametrize("modulus", [0, -1, -7])
+def test_square_and_multiply_invalid_modulus(modulus):
+    with pytest.raises(ValueError, match="Modulus must be positive"):
+        modular_exponentiation_square_and_multiply(
+            3, 5, modulus
+        )
+
+@pytest.mark.parametrize("exponent", [-1, -5, -100])
+def test_square_and_multiply_invalid_exponent(exponent):
+    with pytest.raises(
+        ValueError, match="Exponent must be non-negative"
+    ):
+        modular_exponentiation_square_and_multiply(
+            3, exponent, 7
+        )
+
+@pytest.mark.parametrize("bits", [256, 512, 1024, 2048])
+def test_square_and_multiply_large_integers(bits):
+    base = 2**bits - 3
+    exponent = 2**bits - 1
+    modulus = 2**bits - 17
+
+    result = modular_exponentiation_square_and_multiply(
+        base, exponent, modulus
+    )
+
+    assert 0 <= result < modulus
+    assert result == pow(base, exponent, modulus)

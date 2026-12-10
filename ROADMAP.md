@@ -10,11 +10,11 @@ post-quantum cryptographic migration.
 ### Current Progress
 
 - Current phase: Phase 1 — Mathematical Foundations.
-- Last completed unit: 1.5 — Prime Numbers and Sieve of Eratosthenes.
-- Current unit: 1.6 — Modular Exponentiation.
-- Current topic: Introduction to Modular Exponentiation.
-- Completed units in current phase: 5/15.
-- Passing unit tests: 263.
+- Last completed unit: 1.6 — Modular Exponentiation.
+- Current unit: 1.7 — Primality Testing (Miller-Rabin).
+- Current topic: Introduction to Primality Testing.
+- Completed units in current phase: 6/15.
+- Passing unit tests: 311.
 
 ### Completion Criteria
 
@@ -232,9 +232,163 @@ where applicable.
 - [Number theory implementation](src/cryptography_lab/foundations/number_theory.py)
 - [Number theory tests](tests/foundations/test_number_theory.py)
 
+### 1.6 — Modular Exponentiation (Square-and-Multiply)
+
+**Status:** Completed
+
+#### Modular Exponentiation Fundamentals
+
+- [x] Definition of modular exponentiation.
+- [x] Base, exponent and modulus.
+- [x] Canonical modular representation.
+- [x] Negative bases and zero exponents.
+- [x] Modular reduction during exponentiation.
+- [x] Intermediate integer growth.
+- [x] Relationship between operand bit lengths and product bit length.
+
+#### Naive Modular Exponentiation
+
+- [x] Repeated modular multiplication.
+- [x] Accumulator initialization.
+- [x] Python implementation.
+- [x] Input validation and edge cases.
+- [x] Exact multiplication count.
+- [x] Exponential complexity with respect to exponent bit length.
+- [x] Auxiliary space complexity.
+
+#### Square-and-Multiply
+
+- [x] Repeated squaring.
+- [x] Binary representation of integers.
+- [x] Binary decomposition of exponents.
+- [x] Exponentiation through selected powers.
+- [x] Least significant bit extraction.
+- [x] Right-to-left binary exponentiation.
+- [x] Conditional accumulator multiplication.
+- [x] Modular squaring.
+- [x] Exponent reduction through integer division.
+- [x] Manual execution tables.
+
+#### Mathematical Correctness
+
+- [x] Definition of the loop invariant.
+- [x] Invariant initialization.
+- [x] Invariant preservation for even exponents.
+- [x] Invariant preservation for odd exponents.
+- [x] Algorithm termination.
+- [x] Correctness of the final canonical result.
+
+#### Python Implementation
+
+- [x] Implementation of `modular_exponentiation_naive`.
+- [x] Implementation of `modular_exponentiation_square_and_multiply`.
+- [x] Reuse of modular multiplication.
+- [x] Positive modulus validation.
+- [x] Non-negative exponent validation.
+- [x] Support for arbitrary-precision integers.
+- [x] Support for modulus one.
+- [x] Comparison against Python's built-in modular exponentiation.
+
+#### Computational Complexity
+
+- [x] Exponent value versus exponent bit length.
+- [x] Exact iteration count.
+- [x] Hamming weight.
+- [x] Exact modular multiplication count.
+- [x] Best-case complexity.
+- [x] Worst-case complexity.
+- [x] Average multiplication count for uniform exponents.
+- [x] Comparison with naive exponentiation.
+- [x] Unit-cost arithmetic model.
+- [x] Schoolbook multiplication cost model.
+- [x] Bit complexity of modular multiplication.
+- [x] Accumulated cost of exponent halving.
+- [x] Combined bit-time complexity.
+- [x] Constant variable count versus bit-space complexity.
+- [x] Scalability analysis for cryptographic operand sizes.
+
+#### Algorithm Optimization
+
+- [x] Identification of the unnecessary final modular square.
+- [x] Reordering exponent reduction and modular squaring.
+- [x] Optimized modular multiplication count.
+- [x] Updated best-case and worst-case operation counts.
+- [x] Analysis of optimization trade-offs.
+- [x] Regression testing after optimization.
+
+#### Cryptographic Applications
+
+- [x] RSA encryption and decryption primitives.
+- [x] RSA signature and verification primitives.
+- [x] Analysis of RSA public exponent 65537.
+- [x] Diffie-Hellman public parameters.
+- [x] Diffie-Hellman private and public keys.
+- [x] Shared secret computation.
+- [x] Mathematical justification of shared secret equality.
+- [x] Introduction to the discrete logarithm problem.
+- [x] Brute-force discrete logarithm complexity.
+- [x] Introduction to specialized discrete logarithm algorithms.
+- [x] Introduction to modular exponentiation in Miller-Rabin.
+- [x] Quantum computing implications for RSA and Diffie-Hellman.
+
+#### Cryptographic Security Considerations
+
+- [x] Secret-dependent conditional execution.
+- [x] Hamming weight information leakage.
+- [x] Timing attacks.
+- [x] Power analysis.
+- [x] Electromagnetic side channels.
+- [x] Cache-based side channels.
+- [x] Introduction to constant-time implementations.
+- [x] Introduction to Square-and-Multiply-Always.
+- [x] Introduction to Montgomery Ladder.
+- [x] Introduction to RSA blinding.
+- [x] Limitations of educational cryptographic implementations.
+
+#### Testing and Documentation
+
+- [x] Known-result test cases.
+- [x] Negative base test cases.
+- [x] Zero exponent test cases.
+- [x] Modulus one test cases.
+- [x] Invalid modulus test cases.
+- [x] Invalid exponent test cases.
+- [x] Validation against Python's built-in `pow`.
+- [x] Large integer tests with 256-bit operands.
+- [x] Large integer tests with 512-bit operands.
+- [x] Large integer tests with 1024-bit operands.
+- [x] Large integer tests with 2048-bit operands.
+- [x] Full regression test suite.
+- [x] Technical documentation.
+
+#### Results
+
+- 2 new mathematical functions implemented.
+- 18 cumulative mathematical functions implemented.
+- 21 additional naive modular exponentiation tests.
+- 27 additional Square-and-Multiply tests.
+- 48 additional unit tests.
+- 311 cumulative passing unit tests.
+- Mathematical correctness established through a loop invariant.
+- Exponential-to-linear reduction in modular multiplication count relative to exponent bit length.
+- Optimized multiplication count: n - 1 + w(e), for positive exponents.
+- Worst-case multiplication count: 2n - 1.
+- Model-dependent bit-time upper bound: O(nk² + n²).
+- Auxiliary bounded-operand bit-space complexity: O(n + k).
+- Practical understanding of modular exponentiation in RSA, Diffie-Hellman and primality testing.
+- Understanding of secret-dependent execution and side-channel risks.
+- Technical documentation completed.
+
+#### Resources
+
+- `src/cryptography_lab/foundations/modular_arithmetic.py`
+- `tests/foundations/test_modular_arithmetic.py`
+- `docs/mathematics/06-modular-exponentiation.md`
+
+---
+
 ### Remaining Units
 
-- [ ] 1.6. Modular exponentiation and Square-and-Multiply.
 - [ ] 1.7. Primality testing and Miller-Rabin.
 - [ ] 1.8. Integer factorization and Pollard's Rho.
 - [ ] 1.9. Fermat's little theorem and Euler's totient function.

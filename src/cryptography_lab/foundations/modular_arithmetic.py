@@ -169,3 +169,46 @@ def modular_inverse_euclidean(a: int, modulus: int) -> int:
         raise ValueError("Multiplicative inverse does not exist")
 
     return x % modulus
+
+def modular_exponentiation_naive(
+    base: int,
+    exponent: int,
+    modulus: int
+) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+
+    if exponent < 0:
+        raise ValueError("Exponent must be non-negative")
+
+    cumulative = 1 % modulus
+    for _ in range(exponent):
+        cumulative = modular_multiply(cumulative, base, modulus)
+
+    return cumulative
+
+def modular_exponentiation_square_and_multiply(
+    base: int,
+    exponent: int,
+    modulus: int
+) -> int:
+    if modulus <= 0:
+        raise ValueError("Modulus must be positive")
+    if exponent < 0:
+        raise ValueError("Exponent must be non-negative")
+
+    accumulator = 1 % modulus
+    base %= modulus
+
+    while exponent > 0:
+        if exponent % 2 == 1:
+            accumulator = modular_multiply(
+                accumulator, base, modulus
+            )
+
+        exponent //= 2
+
+        if exponent > 0:
+            base = modular_multiply(base, base, modulus)
+
+    return accumulator
